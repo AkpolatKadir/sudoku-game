@@ -1,0 +1,45 @@
+:root {
+  /* Colors (Sudoku-friendly palette) */
+  --color-bg-primary: #fafafa;
+  --color-bg-secondary: #e8e8e8;
+  --color-cell-locked: #dfdfdf;
+  --color-cell-selected: #4a90e2;
+  --color-cell-error: #ff4757;
+  --color-text-primary: #333;
+  --color-text-secondary: #666;
+  --color-accent: #7ed321;
+
+  /* Typography */
+  --font-family-mono: 'Roboto Mono', 'Courier New', monospace;
+  --font-family-sans: 'Inter', -apple-system, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-loose: 1.7;
+
+  /* Layout/Grid */
+  --border-radius-sm: 0.375rem;
+  --border-radius-md: 0.5rem;
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --cell-size: 2.5rem;
+  --grid-gap: 0.125rem;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+[data-theme="dark"] {
+  --color-bg-primary: #1a1a1a;
+  --color-bg-secondary: #2a2a2a;
+  --color-cell-locked: #404040;
+  --color-text-primary: #e0e0e0;
+  --color-text-secondary: #b0b0b0;
+}

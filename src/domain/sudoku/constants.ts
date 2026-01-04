@@ -1,0 +1,26 @@
+import type { Difficulty } from './types';
+
+/**
+ * Default difficulty level for new Sudoku games.
+ */
+const DEFAULT_DIFFICULTY: Difficulty = 'beginner';
+
+/**
+ * Sudoku domain constants
+ */
+const BOARD_SIZE = 9;
+const BOARD_AREA = BOARD_SIZE * BOARD_SIZE;
+const SUBGRID_SIZE = 3;
+const EMPTY_CELL = 0;
+const MIN_CELL_VALUE = 1;
+const MAX_CELL_VALUE = 9;
+
+export {
+  DEFAULT_DIFFICULTY,
+  BOARD_SIZE,
+  BOARD_AREA,
+  SUBGRID_SIZE,
+  EMPTY_CELL,
+  MIN_CELL_VALUE,
+  MAX_CELL_VALUE,
+};
