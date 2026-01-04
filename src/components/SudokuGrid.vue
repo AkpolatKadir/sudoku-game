@@ -6,28 +6,21 @@
       class="sudoku-row"
       role="row"
     >
-      <div
+      <SudokuCell
         v-for="(cell, cIndex) in row"
         :key="cIndex"
-        class="sudoku-cell"
-        :class="{
-          locked: cell.locked,
-          empty: cell.value === null,
-        }"
-        :data-row="rIndex"
-        :data-col="cIndex"
-        role="gridcell"
-        :aria-selected="false"
-        :aria-readonly="cell.locked"
-      >
-        <span v-if="cell.value !== null">{{ cell.value }}</span>
-      </div>
+        :value="cell.value"
+        :locked="cell.locked"
+        :row="rIndex"
+        :col="cIndex"
+      />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { Grid } from '@/domain/sudoku'
+import SudokuCell from './SudokuCell.vue'
 
 const props = defineProps<{ grid: Grid }>()
 const { grid } = props
@@ -44,33 +37,10 @@ const { grid } = props
   display: grid;
   grid-template-columns: repeat(9, 40px);
 }
-.sudoku-cell {
-  box-sizing: border-box;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  border: 1px solid var(--color-text-secondary);
-  background: var(--color-bg-secondary);
-  user-select: none;
-}
-
-.sudoku-cell.empty {
-  background: var(--color-bg-primary);
-}
-
-.sudoku-cell.locked {
-  font-weight: 700;
-  color: var(--color-text-primary);
-  background: var(--color-cell-locked);
-}
-
-.sudoku-row:nth-child(3n) .sudoku-cell {
+.sudoku-row:nth-child(3n) :deep(.sudoku-cell) {
   border-bottom: 2px solid var(--color-text-secondary);
 }
-.sudoku-row .sudoku-cell:nth-child(3n) {
+.sudoku-row :deep(.sudoku-cell:nth-child(3n)) {
   border-right: 2px solid var(--color-text-secondary);
 }
 
@@ -78,6 +48,5 @@ const { grid } = props
   .sudoku-row {
     grid-template-columns: repeat(9, 32px);
   }
-  .sudoku-cell { width: 32px; height: 32px; font-size: 0.9rem; }
 }
 </style>
