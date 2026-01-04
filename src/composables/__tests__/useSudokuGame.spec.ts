@@ -1,5 +1,6 @@
 import { useSudokuGame } from '../useSudokuGame';
 import { SCORE_PENALTY, SCORE_REWARD } from '@/domain/sudoku/constants';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 function makeEmptyGrid() {
   return Array.from({ length: 9 }, () =>
@@ -67,5 +68,40 @@ describe('useSudokuGame - setValue', () => {
     expect(s.grid.value[0][1].value).toBe(5);
     expect(s.grid.value[0][1].isWrong).toBe(true);
     expect(s.score.value).toBe(SCORE_REWARD - SCORE_PENALTY);
+  });
+});
+
+describe('useSudokuGame - timer', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  test('starts timer and increments elapsed seconds', () => {
+    const s = useSudokuGame();
+
+    expect(s.elapsedSeconds.value).toBe(0);
+
+    vi.advanceTimersByTime(1000);
+    expect(s.elapsedSeconds.value).toBe(1);
+
+    vi.advanceTimersByTime(2000);
+    expect(s.elapsedSeconds.value).toBe(3);
+  });
+
+  test('stops timer and resets on reset', () => {
+    const s = useSudokuGame();
+
+    vi.advanceTimersByTime(5000);
+    expect(s.elapsedSeconds.value).toBe(5);
+
+    s.reset();
+    expect(s.elapsedSeconds.value).toBe(0);
+
+    vi.advanceTimersByTime(1000);
+    expect(s.elapsedSeconds.value).toBe(1);
   });
 });

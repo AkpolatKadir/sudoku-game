@@ -15,6 +15,27 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
   const grid = ref(puzzle.value.grid);
   const selected = ref<CellCoordinates | null>(null);
   const score = ref(0);
+  const elapsedSeconds = ref(0);
+  let timerInterval: ReturnType<typeof setInterval> | null = null;
+
+  // Start timer on game initialization
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    elapsedSeconds.value = 0;
+    timerInterval = setInterval(() => {
+      elapsedSeconds.value++;
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  // Start timer when game is created
+  startTimer();
 
   // TODO: implement isComplete logic
   const isComplete = computed(() => false);
@@ -53,10 +74,15 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
   }
 
   function reset() {
-    // TODO: implement reset
+    stopTimer();
+    startTimer();
+    score.value = 0;
+    elapsedSeconds.value = 0;
+    // TODO: reset grid
   }
 
   function newGame(difficulty: Difficulty) {
+    stopTimer();
     // TODO: implement new game logic
   }
 
@@ -64,11 +90,13 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     grid,
     selected,
     score,
+    elapsedSeconds,
     isComplete,
     selectCell,
     setValue,
     reset,
     newGame,
+    stopTimer,
   };
 }
 
