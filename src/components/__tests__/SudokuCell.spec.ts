@@ -18,6 +18,7 @@ describe('SudokuCell', () => {
     expect(wrapper.attributes('aria-readonly')).toBe('false');
     expect(wrapper.attributes('data-row')).toBe('0');
     expect(wrapper.attributes('data-col')).toBe('1');
+    expect(wrapper.attributes('data-testid')).toBe('cell-0-1');
   });
 
   it('renders empty state when value is null', () => {
@@ -28,6 +29,7 @@ describe('SudokuCell', () => {
     expect(wrapper.classes()).not.toContain('locked');
     expect(wrapper.attributes('data-row')).toBe('2');
     expect(wrapper.attributes('data-col')).toBe('3');
+    expect(wrapper.attributes('data-testid')).toBe('cell-2-3');
   });
 
   it('renders locked style and aria attribute when locked', () => {
@@ -36,5 +38,37 @@ describe('SudokuCell', () => {
     expect(wrapper.classes()).toContain('locked');
     expect(wrapper.attributes('aria-readonly')).toBe('true');
     expect(wrapper.text()).toContain('8');
+    expect(wrapper.attributes('data-testid')).toBe('cell-4-5');
+  });
+
+  it('emits select when clicked and not locked', async () => {
+    const wrapper = setup({ value: 7, locked: false, row: 1, col: 2 });
+
+    await wrapper.trigger('click');
+
+    const emitted = wrapper.emitted('select');
+    expect(emitted?.[0]?.[0]).toEqual({ row: 1, col: 2 });
+  });
+
+  it('does not emit select when locked', async () => {
+    const wrapper = setup({ value: 9, locked: true, row: 3, col: 4 });
+
+    await wrapper.trigger('click');
+
+    expect(wrapper.emitted('select')).toBeUndefined();
+  });
+
+  it('applies "selected" class when selected is true', () => {
+    const wrapper = setup({ value: null, row: 6, col: 7, selected: true });
+
+    expect(wrapper.classes()).toContain('selected');
+    expect(wrapper.attributes('data-testid')).toBe('cell-6-7');
+  });
+
+  it('applies "wrong" class when wrong prop is true', () => {
+    const wrapper = setup({ value: 2, row: 1, col: 1, wrong: true });
+
+    expect(wrapper.classes()).toContain('wrong');
+    expect(wrapper.text()).toContain('2');
   });
 });

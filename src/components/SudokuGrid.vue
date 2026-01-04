@@ -1,29 +1,31 @@
 <template>
   <div class="sudoku-grid" role="grid" aria-label="Sudoku board">
-    <div
-      v-for="(row, rIndex) in grid"
-      :key="rIndex"
-      class="sudoku-row"
-      role="row"
-    >
+    <div v-for="(row, rIndex) in grid" :key="rIndex" class="sudoku-row" role="row">
       <SudokuCell
         v-for="(cell, cIndex) in row"
         :key="cIndex"
         :value="cell.value"
         :locked="cell.locked"
+        :wrong="cell.isWrong"
         :row="rIndex"
         :col="cIndex"
+        :selected="selected && selected.row === rIndex && selected.col === cIndex"
+        @select="(coords) => emit('select', coords)"
       />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { Grid } from '@/domain/sudoku'
-import SudokuCell from './SudokuCell.vue'
+import type { Grid, CellCoordinates } from '@/domain/sudoku';
+import SudokuCell from './SudokuCell.vue';
 
-const props = defineProps<{ grid: Grid }>()
-const { grid } = props
+export type SudokuGridProps = { grid: Grid; selected?: CellCoordinates | null };
+const props = defineProps<SudokuGridProps>();
+const { grid, selected } = props;
+const emit = defineEmits<{
+  (e: 'select', coords: CellCoordinates): void;
+}>();
 </script>
 
 <style scoped>

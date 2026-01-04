@@ -1,0 +1,42 @@
+import { mount } from '@vue/test-utils';
+import { describe, it, expect, vi } from 'vitest';
+import { ref, nextTick } from 'vue';
+import Score from '../Score.vue';
+
+describe('Score.vue', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('renders the score and flashes on change', async () => {
+    const score = ref(0);
+    const wrapper = mount(Score, { props: { score } });
+
+    expect(wrapper.text()).toContain('0');
+
+    // increase score -> should get score-up class
+    score.value = 5;
+    await nextTick();
+
+    const value = wrapper.find('.score-value');
+    expect(value.classes()).toContain('score-up');
+
+    // advance timers to clear the class
+    vi.advanceTimersByTime(600);
+    await nextTick();
+    expect(value.classes()).not.toContain('score-up');
+
+    // decrease score -> should get score-down class
+    score.value = 3;
+    await nextTick();
+    expect(value.classes()).toContain('score-down');
+
+    vi.advanceTimersByTime(600);
+    await nextTick();
+    expect(value.classes()).not.toContain('score-down');
+  });
+});

@@ -15,6 +15,11 @@ const EMPTY_CELL = 0;
 const MIN_CELL_VALUE = 1;
 const MAX_CELL_VALUE = 9;
 
+/** Score awarded for a correct move */
+const SCORE_REWARD = 5;
+/** Points deducted for an invalid move */
+const SCORE_PENALTY = 1;
+
 export {
   DEFAULT_DIFFICULTY,
   BOARD_SIZE,
@@ -23,4 +28,6 @@ export {
   EMPTY_CELL,
   MIN_CELL_VALUE,
   MAX_CELL_VALUE,
+  SCORE_REWARD,
+  SCORE_PENALTY,
 };

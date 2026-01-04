@@ -1,8 +1,12 @@
 import { ref, computed } from 'vue';
-import { generatePuzzle, solvePuzzle, isMoveValid } from '@/domain/sudoku';
+import { generatePuzzle, solvePuzzle } from '@/domain/sudoku';
 import type { Difficulty, CellCoordinates } from '@/domain/sudoku/types';
-import { DEFAULT_DIFFICULTY } from '@/domain/sudoku/constants';
-import { BOARD_SIZE } from '@/domain/sudoku/constants';
+import {
+  DEFAULT_DIFFICULTY,
+  BOARD_SIZE,
+  SCORE_REWARD,
+  SCORE_PENALTY,
+} from '@/domain/sudoku/constants';
 import { isBetween } from '@/domain/sudoku/utils';
 
 function useSudokuGame(options?: { difficulty?: Difficulty }) {
@@ -10,6 +14,7 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
   const solution = ref(solvePuzzle(puzzle.value));
   const grid = ref(puzzle.value.grid);
   const selected = ref<CellCoordinates | null>(null);
+  const score = ref(0);
 
   // TODO: implement isComplete logic
   const isComplete = computed(() => false);
@@ -33,12 +38,18 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     const cell = grid.value[row]?.[col];
     if (!cell) return;
 
-    if (!isMoveValid(grid.value, { row, col }, value)) {
-      // TODO: Mark error here
-      return;
-    }
+    if (!isBetween(value, 1, 9)) return;
 
-    grid.value[row]![col] = { ...cell, value };
+    const correctValue = solution.value?.[row]?.[col] ?? null;
+    const isCorrect = value === correctValue;
+
+    grid.value[row][col] = { ...cell, value, isWrong: !isCorrect };
+
+    if (isCorrect) {
+      score.value += SCORE_REWARD;
+    } else {
+      score.value -= SCORE_PENALTY;
+    }
   }
 
   function reset() {
@@ -52,6 +63,7 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
   return {
     grid,
     selected,
+    score,
     isComplete,
     selectCell,
     setValue,

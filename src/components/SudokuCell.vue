@@ -1,32 +1,48 @@
 <template>
   <div
     class="sudoku-cell"
-    :class="{ locked: locked, empty: value === null }"
+    :class="{ locked: locked, empty: value === null, selected: selected, wrong: wrong }"
     :data-row="row"
     :data-col="col"
+    :data-testid="`cell-${row}-${col}`"
     role="gridcell"
     :aria-readonly="locked"
+    tabindex="0"
+    @click="emitSelect"
+    @keydown.enter.prevent="emitSelect"
+    @keydown.space.prevent="emitSelect"
   >
     <span v-if="value !== null">{{ value }}</span>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { Cell } from '@/domain/sudoku/types'
+import type { Cell } from '@/domain/sudoku/types';
 
 export type SudokuCellProps = {
-  value: Cell['value']
-  locked: Cell['locked']
-  row: number
-  col: number
-}
+  value: Cell['value'];
+  locked: Cell['locked'];
+  wrong?: boolean;
+  row: number;
+  col: number;
+  selected?: boolean;
+};
 
-const props = defineProps<SudokuCellProps>()
+const props = defineProps<SudokuCellProps>();
+const emit = defineEmits<{
+  (e: 'select', coords: { row: number; col: number }): void;
+}>();
+
+function emitSelect() {
+  if (props.locked) return;
+
+  emit('select', { row: props.row, col: props.col });
+}
 </script>
 
 <style scoped>
 .sudoku-cell {
-  --size : 2.5rem;
+  --size: 2.5rem;
 
   box-sizing: border-box;
   width: var(--size);
@@ -36,12 +52,8 @@ const props = defineProps<SudokuCellProps>()
   justify-content: center;
   font-size: 1rem;
   border: 1px solid var(--color-text-secondary);
-  background: var(--color-bg-secondary);
-  user-select: none;
-}
-
-.sudoku-cell.empty {
   background: var(--color-bg-primary);
+  user-select: none;
 }
 
 .sudoku-cell.locked {
@@ -50,10 +62,20 @@ const props = defineProps<SudokuCellProps>()
   background: var(--color-cell-locked);
 }
 
+.sudoku-cell.selected {
+  outline: 2px solid var(--color-primary, #2b8aef);
+  background: rgba(43, 138, 239, 0.08);
+}
+
+.sudoku-cell.wrong {
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
 @media (max-width: 420px) {
-  .sudoku-cell {  
-    --size : 2rem;
+  .sudoku-cell {
+    --size: 2rem;
     font-size: 0.9rem;
- }
+  }
 }
 </style>

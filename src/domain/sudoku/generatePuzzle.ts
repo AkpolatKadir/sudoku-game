@@ -8,7 +8,9 @@ import { range, shuffle } from './utils';
 import { BOARD_SIZE, BOARD_AREA } from './constants';
 
 function generateFullSolution(): number[][] {
-  const emptyGrid: Grid = range(9).map(() => range(9).map(() => ({ value: null, locked: false })));
+  const emptyGrid: Grid = range(9).map(() =>
+    range(9).map(() => ({ value: null, locked: false, isWrong: false })),
+  );
 
   return solvePuzzle({ grid: emptyGrid });
 }
@@ -47,7 +49,11 @@ function generatePuzzle(difficulty: Difficulty): Puzzle {
   shuffle(cells);
 
   const grid: Grid = range(BOARD_SIZE).map((r) =>
-    range(BOARD_SIZE).map((c) => ({ value: solution[r]?.[c] ?? null, locked: true })),
+    range(BOARD_SIZE).map((c) => ({
+      value: solution[r]?.[c] ?? null,
+      locked: true,
+      isWrong: false,
+    })),
   );
 
   let remainingVisible = BOARD_AREA;
