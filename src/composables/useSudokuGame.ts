@@ -1,5 +1,6 @@
 import { ref, computed } from 'vue';
 import { generatePuzzle, solvePuzzle } from '@/domain/sudoku';
+import { useTimer } from './useTimer';
 import type { Difficulty, CellCoordinates } from '@/domain/sudoku/types';
 import {
   DEFAULT_DIFFICULTY,
@@ -7,7 +8,7 @@ import {
   SCORE_REWARD,
   SCORE_PENALTY,
 } from '@/domain/sudoku/constants';
-import { isBetween } from '@/domain/sudoku/utils';
+import { isBetween, findConflictingCells } from '@/domain/sudoku/utils';
 
 function useSudokuGame(options?: { difficulty?: Difficulty }) {
   const puzzle = ref(generatePuzzle(options?.difficulty || DEFAULT_DIFFICULTY));
@@ -15,30 +16,23 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
   const grid = ref(puzzle.value.grid);
   const selected = ref<CellCoordinates | null>(null);
   const score = ref(0);
-  const elapsedSeconds = ref(0);
-  let timerInterval: ReturnType<typeof setInterval> | null = null;
 
-  // Start timer on game initialization
-  function startTimer() {
-    if (timerInterval) clearInterval(timerInterval);
-    elapsedSeconds.value = 0;
-    timerInterval = setInterval(() => {
-      elapsedSeconds.value++;
-    }, 1000);
-  }
-
-  function stopTimer() {
-    if (timerInterval) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-    }
-  }
+  const timer = useTimer();
 
   // Start timer when game is created
-  startTimer();
+  timer.start();
 
-  // TODO: implement isComplete logic
-  const isComplete = computed(() => false);
+  const isComplete = computed(() => {
+    // TODO: Fix isComplete logic to properly check against solution
+    return grid.value.every((row, rowIdx) =>
+      row.every((cell, colIdx) => {
+        if (cell.locked) return true;
+
+        const solutionValue = solution.value?.[rowIdx]?.[colIdx];
+        return cell.value === solutionValue && cell.value;
+      }),
+    );
+  });
 
   function selectCell(coordinates: CellCoordinates) {
     const { row, col } = coordinates;
@@ -61,10 +55,21 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
 
     if (!isBetween(value, 1, 9)) return;
 
+    if (cell.value === value) return;
+
     const correctValue = solution.value?.[row]?.[col] ?? null;
     const isCorrect = value === correctValue;
 
     grid.value[row][col] = { ...cell, value, isWrong: !isCorrect };
+
+    // Mark conflicting cells if the value creates duplicates
+    const conflicts = findConflictingCells(grid.value, row, col, value);
+    conflicts.forEach(({ row: conflictRow, col: conflictCol }) => {
+      const conflictCell = grid.value[conflictRow]?.[conflictCol];
+      if (conflictCell) {
+        grid.value[conflictRow][conflictCol] = { ...conflictCell, isWrong: true };
+      }
+    });
 
     if (isCorrect) {
       score.value += SCORE_REWARD;
@@ -74,15 +79,14 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
   }
 
   function reset() {
-    stopTimer();
-    startTimer();
+    timer.reset();
+    timer.start();
     score.value = 0;
-    elapsedSeconds.value = 0;
     // TODO: reset grid
   }
 
   function newGame(difficulty: Difficulty) {
-    stopTimer();
+    timer.stop();
     // TODO: implement new game logic
   }
 
@@ -90,13 +94,13 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     grid,
     selected,
     score,
-    elapsedSeconds,
+    elapsedSeconds: timer.elapsedSeconds,
     isComplete,
     selectCell,
     setValue,
     reset,
     newGame,
-    stopTimer,
+    stopTimer: timer.stop,
   };
 }
 
