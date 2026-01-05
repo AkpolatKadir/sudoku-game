@@ -19,6 +19,8 @@ const MAX_CELL_VALUE = 9;
 const SCORE_REWARD = 5;
 /** Points deducted for an invalid move */
 const SCORE_PENALTY = 1;
+/** Base time bonus value for final the score calculation */
+const TIME_BONUS_BASE = 500;
 
 export {
   DEFAULT_DIFFICULTY,
@@ -30,4 +32,5 @@ export {
   MAX_CELL_VALUE,
   SCORE_REWARD,
   SCORE_PENALTY,
+  TIME_BONUS_BASE,
 };

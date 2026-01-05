@@ -6,6 +6,10 @@
       <div class="game-info">
         <Score :score="game.score" />
         <Timer :elapsed-seconds="game.elapsedSeconds" />
+        <div v-if="game.isComplete.value" class="final-score">
+          <h4>Final Score</h4>
+          <div class="final-score-value">{{ game.finalScore.value }}</div>
+        </div>
       </div>
     </div>
   </main>
@@ -46,5 +50,48 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.completion-status {
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status {
+  display: block;
+}
+
+.status.complete {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.status.incomplete {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.final-score {
+  padding: 12px;
+  border: 2px solid var(--color-text-secondary);
+  background: var(--color-bg-secondary);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.final-score h4 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.final-score-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #10b981;
 }
 </style>
