@@ -35,13 +35,16 @@ const emit = defineEmits<{
   padding: 6px;
   background: var(--color-bg-secondary);
 }
+
 .sudoku-row {
   display: grid;
   grid-template-columns: repeat(9, 40px);
 }
+
 .sudoku-row:nth-child(3n) :deep(.sudoku-cell) {
   border-bottom: 2px solid var(--color-text-secondary);
 }
+
 .sudoku-row :deep(.sudoku-cell:nth-child(3n)) {
   border-right: 2px solid var(--color-text-secondary);
 }

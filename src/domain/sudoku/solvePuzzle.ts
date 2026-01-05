@@ -3,7 +3,7 @@
  * Accepts a `Puzzle` (grid of `Cell` values or null) and returns a solved numeric board (9x9 numbers).
  */
 import type { Puzzle, CellCoordinates } from './types';
-import { range, shuffle } from './utils';
+import { range, shuffle } from '@/utils';
 import { BOARD_SIZE, SUBGRID_SIZE, EMPTY_CELL, MIN_CELL_VALUE } from './constants';
 
 function isSafe(board: number[][], coordinates: CellCoordinates, val: number) {

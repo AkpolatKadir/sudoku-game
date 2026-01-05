@@ -8,7 +8,8 @@ import {
   SCORE_REWARD,
   SCORE_PENALTY,
 } from '@/domain/sudoku/constants';
-import { isBetween, findConflictingCells } from '@/domain/sudoku/utils';
+import { isBetween } from '@/utils';
+import { findConflictingCells } from '@/domain/sudoku/utils';
 
 function useSudokuGame(options?: { difficulty?: Difficulty }) {
   const puzzle = ref(generatePuzzle(options?.difficulty || DEFAULT_DIFFICULTY));

@@ -1,10 +1,6 @@
-/**
- * Generates a Sudoku puzzle: a 9x9 grid of cells { value: number | null, locked: boolean }
- * Difficulty controls how many cells remain visible (locked).
- */
 import { solvePuzzle } from './solvePuzzle';
 import type { Grid, Puzzle, Difficulty } from './types';
-import { range, shuffle } from './utils';
+import { range, shuffle } from '@/utils';
 import { BOARD_SIZE, BOARD_AREA } from './constants';
 
 function generateFullSolution(): number[][] {

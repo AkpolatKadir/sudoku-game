@@ -9,7 +9,7 @@ function makeEmptyGrid() {
 }
 
 describe('useSudokuGame - selectCell bounds', () => {
-  test('ignores out-of-bounds selection and allows valid selection', () => {
+  it('ignores out-of-bounds selection and allows valid selection', () => {
     const s = useSudokuGame();
     s.grid.value = makeEmptyGrid();
 
@@ -25,7 +25,7 @@ describe('useSudokuGame - selectCell bounds', () => {
 });
 
 describe('useSudokuGame - setValue', () => {
-  test('sets value when move is valid', () => {
+  it('sets value when move is valid', () => {
     const s = useSudokuGame();
     s.grid.value = makeEmptyGrid();
     s.selectCell({ row: 0, col: 0 });
@@ -35,7 +35,7 @@ describe('useSudokuGame - setValue', () => {
     expect(s.grid.value[0][0].value).toBe(5);
   });
 
-  test('sets value and marks wrong when move is invalid (or incorrect)', () => {
+  it('sets value and marks wrong when move is invalid (or incorrect)', () => {
     const s = useSudokuGame();
     const g = makeEmptyGrid();
     g[0][1].value = 5;
@@ -49,7 +49,7 @@ describe('useSudokuGame - setValue', () => {
     expect(s.score.value).toBe(-SCORE_PENALTY);
   });
 
-  test('updates score on valid and invalid moves', () => {
+  it('updates score on valid and invalid moves', () => {
     const s = useSudokuGame();
     s.grid.value = makeEmptyGrid();
     s.selectCell({ row: 0, col: 0 });
@@ -80,7 +80,7 @@ describe('useSudokuGame - timer', () => {
     vi.useRealTimers();
   });
 
-  test('starts timer and increments elapsed seconds', () => {
+  it('starts timer and increments elapsed seconds', () => {
     const s = useSudokuGame();
 
     expect(s.elapsedSeconds.value).toBe(0);
@@ -92,7 +92,7 @@ describe('useSudokuGame - timer', () => {
     expect(s.elapsedSeconds.value).toBe(3);
   });
 
-  test('stops timer and resets on reset', () => {
+  it('stops timer and resets on reset', () => {
     const s = useSudokuGame();
 
     vi.advanceTimersByTime(5000);
