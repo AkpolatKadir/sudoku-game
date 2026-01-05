@@ -10,6 +10,7 @@
         :row="rIndex"
         :col="cIndex"
         :selected="selected && selected.row === rIndex && selected.col === cIndex"
+        :correct-flash="flashingCell && flashingCell.row === rIndex && flashingCell.col === cIndex"
         @select="(coords) => emit('select', coords)"
       />
     </div>
@@ -20,9 +21,13 @@
 import type { Grid, CellCoordinates } from '@/domain/sudoku';
 import SudokuCell from './SudokuCell.vue';
 
-export type SudokuGridProps = { grid: Grid; selected?: CellCoordinates | null };
+export type SudokuGridProps = {
+  grid: Grid;
+  selected?: CellCoordinates | null;
+  flashingCell?: CellCoordinates | null;
+};
 const props = defineProps<SudokuGridProps>();
-const { grid, selected } = props;
+const { grid, selected, flashingCell } = props;
 const emit = defineEmits<{
   (e: 'select', coords: CellCoordinates): void;
 }>();

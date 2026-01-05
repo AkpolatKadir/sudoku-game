@@ -4,6 +4,7 @@
       v-for="digit in digits"
       :key="digit"
       class="digit-button"
+      :data-testid="`digit-button-${digit}`"
       @click="emit('select', digit)"
       :disabled="!isDigitAvailable(digit)"
       :aria-label="`Select digit ${digit}`"
@@ -14,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Grid } from '@/domain/sudoku';
+import type { Grid, Cell } from '@/domain/sudoku';
 import { BOARD_SIZE } from '@/domain/sudoku/constants';
 import { computed } from 'vue';
 
@@ -28,14 +29,14 @@ const emit = defineEmits<{
 }>();
 
 const digits = Array.from({ length: BOARD_SIZE }, (_, i) => i + 1);
-const flatGrid = computed(() => props.grid.value.flat());
+const flatGrid = computed(() => props.grid.flat());
 
 function isDigitAvailable(digit: number): boolean {
-  const totalOccurrences = flatGrid.value.filter((cell) => cell.value === digit);
-
-  return !(
-    totalOccurrences.length === BOARD_SIZE && totalOccurrences.every((cell) => !cell.isWrong)
+  const totalOccurrences = flatGrid.value.filter(
+    (cell: Cell) => cell.value === digit && !cell.isWrong,
   );
+
+  return !(totalOccurrences.length === BOARD_SIZE);
 }
 </script>
 

@@ -10,6 +10,7 @@ vi.mock('@/composables/useSudokuGame', () => {
       const grid = ref(mockGrid);
       const selected = ref({ row: 0, col: 0 });
       const difficulty = ref('beginner');
+      const flashingCell = ref(null);
       const setValue = vi.fn((v: number) => {
         const s = selected.value as any;
         grid.value[s.row][s.col].value = v;
@@ -20,6 +21,7 @@ vi.mock('@/composables/useSudokuGame', () => {
         selected,
         score: ref(0),
         difficulty,
+        flashingCell,
         setValue,
         selectCell: vi.fn(),
         isComplete: ref(false),

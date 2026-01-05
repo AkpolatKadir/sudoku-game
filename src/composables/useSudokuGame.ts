@@ -23,6 +23,10 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
   const grid = ref(puzzle.value.grid);
   const selected = ref<CellCoordinates | null>(null);
   const score = ref(0);
+  /**
+   * Cell that is currently flashing to indicate a correct entry
+   */
+  const flashingCell = ref<CellCoordinates | null>(null);
 
   const timer = useTimer();
   const { addEntry } = useLeaderboard();
@@ -61,6 +65,7 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     const correctValue = solution.value?.[row]?.[col] ?? null;
     if (cell.value === correctValue && cell.value !== null && cell.value !== 0) return;
 
+    flashingCell.value = null;
     selected.value = { row, col };
   }
 
@@ -96,6 +101,8 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
 
     if (isCorrect) {
       score.value += SCORE_REWARD;
+      // Trigger flash effect - CSS animation will handle timing
+      flashingCell.value = { row, col };
     } else {
       score.value -= SCORE_PENALTY;
     }
@@ -122,6 +129,7 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     difficulty,
     elapsedSeconds: timer.elapsedSeconds,
     isComplete,
+    flashingCell,
     selectCell,
     setValue,
     newGame,

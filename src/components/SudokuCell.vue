@@ -1,7 +1,13 @@
 <template>
   <div
     class="sudoku-cell"
-    :class="{ locked: locked, empty: value === null, selected: selected, wrong: wrong }"
+    :class="{
+      locked: locked,
+      empty: value === null,
+      selected: selected,
+      wrong: wrong,
+      'correct-flash': correctFlash,
+    }"
     :data-row="row"
     :data-col="col"
     :data-testid="`cell-${row}-${col}`"
@@ -26,6 +32,7 @@ export type SudokuCellProps = {
   row: number;
   col: number;
   selected?: boolean | null;
+  correctFlash?: boolean | null;
 };
 
 const props = defineProps<SudokuCellProps>();
@@ -70,6 +77,25 @@ function emitSelect() {
 .sudoku-cell.wrong {
   background: rgba(248, 113, 113, 0.12);
   border-color: rgba(248, 113, 113, 0.45);
+}
+
+.sudoku-cell.correct-flash {
+  animation: flash-green 0.6s ease-in-out;
+}
+
+@keyframes flash-green {
+  0% {
+    background: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+  }
+  50% {
+    background: rgba(16, 185, 129, 0.3);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+  }
+  100% {
+    background: var(--color-bg-primary);
+    box-shadow: none;
+  }
 }
 
 @media (max-width: 420px) {
