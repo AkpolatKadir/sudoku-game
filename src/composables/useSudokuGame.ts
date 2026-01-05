@@ -43,10 +43,14 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     const cell = grid.value[row]?.[col];
     if (!cell || cell.locked) return;
 
+    // Prevent selection of cells with correct values
+    const correctValue = solution.value?.[row]?.[col] ?? null;
+    if (cell.value === correctValue && cell.value !== null && cell.value !== 0) return;
+
     selected.value = { row, col };
   }
 
-  function setValue(value: number) {
+  function setValue(newValue: number) {
     if (!selected.value) return;
 
     const { row, col } = selected.value;
@@ -54,17 +58,21 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     const cell = grid.value[row]?.[col];
     if (!cell) return;
 
-    if (!isBetween(value, 1, 9)) return;
+    if (!isBetween(newValue, 1, 9)) return;
 
-    if (cell.value === value) return;
+    if (cell.value === newValue) return;
 
     const correctValue = solution.value?.[row]?.[col] ?? null;
-    const isCorrect = value === correctValue;
 
-    grid.value[row][col] = { ...cell, value, isWrong: !isCorrect };
+    // Prevent changing cells that already have the correct value set
+    if (cell.value === correctValue && cell.value !== null) return;
+
+    const isCorrect = newValue === correctValue;
+
+    grid.value[row][col] = { ...cell, value: newValue, isWrong: !isCorrect };
 
     // Mark conflicting cells if the value creates duplicates
-    const conflicts = findConflictingCells(grid.value, row, col, value);
+    const conflicts = findConflictingCells(grid.value, row, col, newValue);
     conflicts.forEach(({ row: conflictRow, col: conflictCol }) => {
       const conflictCell = grid.value[conflictRow]?.[conflictCol];
       if (conflictCell) {
