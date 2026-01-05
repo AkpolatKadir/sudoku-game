@@ -1,6 +1,7 @@
 import { solvePuzzle } from './solvePuzzle';
 import type { Grid, Puzzle, Difficulty } from './types';
 import { range, shuffle } from '@/utils';
+import { getRangeByDifficulty } from './utils';
 import { BOARD_SIZE, BOARD_AREA } from './constants';
 
 function generateFullSolution(): number[][] {
@@ -9,24 +10,6 @@ function generateFullSolution(): number[][] {
   );
 
   return solvePuzzle({ grid: emptyGrid });
-}
-
-/**
- * Determines and returns the range of visible cells based on difficulty.
- * @param difficulty Difficulty level
- * @returns [minVisible, maxVisible]
- */
-function getRangeByDifficulty(difficulty: Difficulty): [number, number] {
-  switch (difficulty) {
-    case 'intermediate':
-    case 'hard':
-      return [28, 32];
-    case 'expert':
-      return [24, 28];
-    case 'beginner':
-    default:
-      return [36, 40];
-  }
 }
 
 function generatePuzzle(difficulty: Difficulty): Puzzle {

@@ -1,5 +1,5 @@
-import { SUBGRID_SIZE, BOARD_SIZE } from './constants';
-import type { CellCoordinates, Grid, Cell } from './types';
+import { SUBGRID_SIZE, BOARD_SIZE } from '../constants';
+import type { CellCoordinates, Grid, Cell } from '../types';
 
 /**
  * Finds all cells that conflict with a given value at a specific position.

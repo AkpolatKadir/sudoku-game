@@ -1,4 +1,4 @@
-import { findConflictingCells } from '../utils';
+import { findConflictingCells } from './';
 
 describe('findConflictingCells()', () => {
   // Helper to create an empty grid

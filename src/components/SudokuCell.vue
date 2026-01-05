@@ -25,7 +25,7 @@ export type SudokuCellProps = {
   wrong?: boolean;
   row: number;
   col: number;
-  selected?: boolean;
+  selected?: boolean | null;
 };
 
 const props = defineProps<SudokuCellProps>();
@@ -57,13 +57,13 @@ function emitSelect() {
 }
 
 .sudoku-cell.locked {
-  font-weight: 700;
+  font-weight: bold;
   color: var(--color-text-primary);
   background: var(--color-cell-locked);
 }
 
 .sudoku-cell.selected {
-  outline: 2px solid var(--color-primary, #2b8aef);
+  border: 2px solid var(--color-primary, #2b8aef);
   background: rgba(43, 138, 239, 0.08);
 }
 
