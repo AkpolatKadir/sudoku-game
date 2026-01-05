@@ -1,17 +1,12 @@
 import { useSudokuGame } from '../useSudokuGame';
 import { SCORE_PENALTY, SCORE_REWARD } from '@/domain/sudoku/constants';
+import { mockGrid, mockSolution } from '@/domain/sudoku/mocks/sudoku-grid';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-
-function makeEmptyGrid() {
-  return Array.from({ length: 9 }, () =>
-    Array.from({ length: 9 }, () => ({ value: null, locked: false })),
-  );
-}
 
 describe('useSudokuGame - selectCell bounds', () => {
   it('ignores out-of-bounds selection and allows valid selection', () => {
     const s = useSudokuGame();
-    s.grid.value = makeEmptyGrid();
+    s.grid.value = JSON.parse(JSON.stringify(mockGrid));
 
     s.selectCell({ row: -1, col: 0 });
     expect(s.selected.value).toBeNull();
@@ -25,48 +20,57 @@ describe('useSudokuGame - selectCell bounds', () => {
 });
 
 describe('useSudokuGame - setValue', () => {
-  it('sets value when move is valid', () => {
+  it('increases score on correct move', () => {
     const s = useSudokuGame();
-    s.grid.value = makeEmptyGrid();
+    s.grid.value = JSON.parse(JSON.stringify(mockGrid));
+    s.solution.value = JSON.parse(JSON.stringify(mockSolution));
     s.selectCell({ row: 0, col: 0 });
 
-    s.setValue(5);
+    const correctValue = mockSolution[0][0];
 
-    expect(s.grid.value[0][0].value).toBe(5);
+    s.setValue(correctValue);
+
+    expect(s.grid.value[0][0].value).toBe(correctValue);
+    expect(s.grid.value[0][0].isWrong).toBe(false);
+    expect(s.score.value).toBe(SCORE_REWARD);
   });
 
-  it('sets value and marks wrong when move is invalid (or incorrect)', () => {
+  it('decreases score on wrong move', () => {
     const s = useSudokuGame();
-    const g = makeEmptyGrid();
-    g[0][1].value = 5;
-    s.grid.value = g;
+    s.grid.value = JSON.parse(JSON.stringify(mockGrid));
+    s.solution.value = JSON.parse(JSON.stringify(mockSolution));
     s.selectCell({ row: 0, col: 0 });
 
-    s.setValue(5);
+    const wrongValue = mockSolution[0][1];
 
-    expect(s.grid.value[0][0].value).toBe(5);
+    s.setValue(wrongValue);
+
+    expect(s.grid.value[0][0].value).toBe(wrongValue);
     expect(s.grid.value[0][0].isWrong).toBe(true);
     expect(s.score.value).toBe(-SCORE_PENALTY);
   });
 
-  it('updates score on valid and invalid moves', () => {
+  it('accumulates score on valid and invalid moves', () => {
     const s = useSudokuGame();
-    s.grid.value = makeEmptyGrid();
+    s.grid.value = JSON.parse(JSON.stringify(mockGrid));
+    s.solution.value = JSON.parse(JSON.stringify(mockSolution));
     s.selectCell({ row: 0, col: 0 });
 
     expect(s.score.value).toBe(0);
 
-    s.setValue(5);
+    const correctValue = mockSolution[0][0];
+    s.setValue(correctValue);
 
-    expect(s.grid.value[0][0].value).toBe(5);
+    expect(s.grid.value[0][0].value).toBe(correctValue);
     expect(s.grid.value[0][0].isWrong).toBe(false);
     expect(s.score.value).toBe(SCORE_REWARD);
 
-    s.selectCell({ row: 0, col: 1 });
-    s.setValue(5);
+    s.selectCell({ row: 0, col: 2 });
+    const wrongValue = mockSolution[0][1];
+    s.setValue(wrongValue);
 
-    expect(s.grid.value[0][1].value).toBe(5);
-    expect(s.grid.value[0][1].isWrong).toBe(true);
+    expect(s.grid.value[0][2].value).toBe(wrongValue);
+    expect(s.grid.value[0][2].isWrong).toBe(true);
     expect(s.score.value).toBe(SCORE_REWARD - SCORE_PENALTY);
   });
 });

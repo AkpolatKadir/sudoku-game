@@ -1,17 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import SudokuGrid, { type SudokuGridProps } from '../SudokuGrid.vue';
-import type { Grid } from '@/domain/sudoku/types';
-
-function makeEmptyGrid(): Grid {
-  return Array.from({ length: 9 }, (_, r) =>
-    Array.from({ length: 9 }, (_, c) => ({ value: null as number | null, locked: false })),
-  ) as Grid;
-}
+import { mockGrid } from '@/domain/sudoku/mocks/sudoku-grid';
 
 describe('SudokuGrid', () => {
   const setup = (props: Partial<SudokuGridProps> = {}) => {
-    const defaultProps: SudokuGridProps = { grid: makeEmptyGrid(), selected: undefined };
+    const defaultProps: SudokuGridProps = { grid: mockGrid, selected: undefined };
 
     return mount(SudokuGrid, { props: { ...defaultProps, ...props } });
   };

@@ -1,25 +1,27 @@
+import { SUBGRID_SIZE, BOARD_SIZE } from './constants';
+import type { CellCoordinates, Grid, Cell } from './types';
+
 /**
  * Finds all cells that conflict with a given value at a specific position.
  * Returns coordinates of cells in the same row, column, or 3x3 block that have the same value.
  */
 function findConflictingCells(
-  grid: Array<Array<{ value: number | null }>>,
+  grid: Grid,
   row: number,
   col: number,
-  value: number,
-): Array<{ row: number; col: number }> {
-  const conflicts: Array<{ row: number; col: number }> = [];
-  const SUBGRID_SIZE = 3;
+  value: Cell['value'],
+): CellCoordinates[] {
+  const conflicts: CellCoordinates[] = [];
 
   // Check row for duplicates
-  for (let c = 0; c < 9; c++) {
+  for (let c = 0; c < BOARD_SIZE; c++) {
     if (c !== col && grid[row]?.[c]?.value === value) {
       conflicts.push({ row, col: c });
     }
   }
 
   // Check column for duplicates
-  for (let r = 0; r < 9; r++) {
+  for (let r = 0; r < BOARD_SIZE; r++) {
     if (r !== row && grid[r]?.[col]?.value === value) {
       conflicts.push({ row: r, col });
     }

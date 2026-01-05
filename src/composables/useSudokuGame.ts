@@ -95,6 +95,7 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     grid,
     selected,
     score,
+    solution,
     elapsedSeconds: timer.elapsedSeconds,
     isComplete,
     selectCell,

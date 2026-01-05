@@ -1,16 +1,13 @@
 import { mount } from '@vue/test-utils';
 import { describe, it, expect, vi } from 'vitest';
 import App from '@/App.vue';
+import { mockGrid } from '@/domain/sudoku/mocks/sudoku-grid';
 
 vi.mock('@/composables/useSudokuGame', () => {
   const { ref } = require('vue');
   return {
     useSudokuGame: () => {
-      const grid = ref(
-        Array.from({ length: 9 }, () =>
-          Array.from({ length: 9 }, () => ({ value: null, locked: false })),
-        ),
-      );
+      const grid = ref(mockGrid);
       const selected = ref({ row: 0, col: 0 });
       const setValue = vi.fn((v: number) => {
         const s = selected.value as any;
