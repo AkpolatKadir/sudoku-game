@@ -1,7 +1,10 @@
 <template>
   <main class="sudoku-app">
     <div class="game-container">
-      <SudokuGrid :grid="game.grid" :selected="game.selected" @select="game.selectCell" />
+      <div class="sudoku-section">
+        <SudokuGrid :grid="game.grid" :selected="game.selected" @select="game.selectCell" />
+        <AvailableDigits :grid="game.grid" @select="game.setValue" />
+      </div>
 
       <div class="game-info">
         <Score :score="game.score" />
@@ -20,6 +23,7 @@ import { useSudokuGame } from '@/composables/useSudokuGame';
 import SudokuGrid from '@/components/SudokuGrid.vue';
 import Score from '@/components/Score.vue';
 import Timer from '@/components/Timer.vue';
+import AvailableDigits from '@/components/AvailableDigits.vue';
 import { onMounted, onUnmounted } from 'vue';
 
 const game = useSudokuGame();
@@ -43,6 +47,12 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
 .game-container {
   display: flex;
   gap: 16px;
+  align-items: flex-start;
+}
+
+.sudoku-section {
+  display: flex;
+  flex-direction: column;
   align-items: flex-start;
 }
 
