@@ -13,7 +13,9 @@ import { isBetween } from '@/utils';
 import { findConflictingCells, calculateFinalScore, isGameComplete } from '@/domain/sudoku/utils';
 
 function useSudokuGame(options?: { difficulty?: Difficulty }) {
-  const puzzle = ref(generatePuzzle(options?.difficulty || DEFAULT_DIFFICULTY));
+  const difficulty = ref<Difficulty>(options?.difficulty || DEFAULT_DIFFICULTY);
+
+  const puzzle = ref(generatePuzzle(difficulty.value));
   const solution = ref(solvePuzzle(puzzle.value));
   const grid = ref(puzzle.value.grid);
   const selected = ref<CellCoordinates | null>(null);
@@ -105,6 +107,7 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     score,
     finalScore,
     solution,
+    difficulty,
     elapsedSeconds: timer.elapsedSeconds,
     isComplete,
     selectCell,

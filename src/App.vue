@@ -1,5 +1,9 @@
 <template>
   <main class="sudoku-app">
+    <div class="header">
+      <h1>Sudoku Game</h1>
+      <DifficultySelector v-model="game.difficulty.value" @new-game="handleNewGame" />
+    </div>
     <div class="game-container">
       <div class="sudoku-section">
         <SudokuGrid :grid="game.grid" :selected="game.selected" @select="game.selectCell" />
@@ -24,6 +28,7 @@ import SudokuGrid from '@/components/SudokuGrid.vue';
 import Score from '@/components/Score.vue';
 import Timer from '@/components/Timer.vue';
 import AvailableDigits from '@/components/AvailableDigits.vue';
+import DifficultySelector from '@/components/DifficultySelector.vue';
 import { onMounted, onUnmounted } from 'vue';
 
 const game = useSudokuGame();
@@ -35,6 +40,10 @@ function handleKeydown(e: KeyboardEvent) {
   }
 }
 
+function handleNewGame() {
+  game.newGame();
+}
+
 onMounted(() => window.addEventListener('keydown', handleKeydown));
 onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
 </script>
@@ -42,6 +51,21 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
 <style scoped>
 .sudoku-app {
   padding: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 32px;
+  color: var(--color-text-primary);
 }
 
 .game-container {
