@@ -1,6 +1,7 @@
 import { ref, computed, watch } from 'vue';
 import { generatePuzzle, solvePuzzle } from '@/domain/sudoku';
 import { useTimer } from './useTimer';
+import { useLeaderboard } from './useLeaderboard';
 import type { Difficulty, CellCoordinates } from '@/domain/sudoku/types';
 import {
   DEFAULT_DIFFICULTY,
@@ -13,6 +14,8 @@ import { isBetween } from '@/utils';
 import { findConflictingCells, calculateFinalScore, isGameComplete } from '@/domain/sudoku/utils';
 
 function useSudokuGame(options?: { difficulty?: Difficulty }) {
+  const userId = crypto.randomUUID();
+  const username = 'Player';
   const difficulty = ref<Difficulty>(options?.difficulty || DEFAULT_DIFFICULTY);
 
   const puzzle = ref(generatePuzzle(difficulty.value));
@@ -22,6 +25,7 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
   const score = ref(0);
 
   const timer = useTimer();
+  const { addEntry } = useLeaderboard();
 
   // Start timer when game is created
   timer.start();
@@ -30,10 +34,18 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
 
   const finalScore = computed(() => calculateFinalScore(score.value, timer.elapsedSeconds.value));
 
-  // Stop the timer when game is complete
+  // Stop the timer and save to leaderboard when game is complete
   watch(isComplete, (complete) => {
     if (complete) {
       timer.stop();
+      // Save to leaderboard with default player name
+      addEntry({
+        id: userId,
+        playerName: username,
+        score: finalScore.value,
+        difficulty: difficulty.value,
+        timestamp: Date.now(),
+      });
     }
   });
 
@@ -89,16 +101,16 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     }
   }
 
-  function reset() {
+  function newGame() {
+    timer.stop();
     timer.reset();
     timer.start();
     score.value = 0;
-    // TODO: reset grid
-  }
-
-  function newGame(difficulty: Difficulty) {
-    timer.stop();
-    // TODO: implement new game logic
+    selected.value = null;
+    const newPuzzle = generatePuzzle(difficulty.value);
+    puzzle.value = newPuzzle;
+    solution.value = solvePuzzle(newPuzzle);
+    grid.value = newPuzzle.grid;
   }
 
   return {
@@ -112,7 +124,6 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     isComplete,
     selectCell,
     setValue,
-    reset,
     newGame,
     stopTimer: timer.stop,
   };

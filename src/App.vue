@@ -18,6 +18,8 @@
           <div class="final-score-value">{{ game.finalScore.value }}</div>
         </div>
       </div>
+
+      <Leaderboard />
     </div>
   </main>
 </template>
@@ -28,6 +30,7 @@ import SudokuGrid from '@/components/SudokuGrid.vue';
 import Score from '@/components/Score.vue';
 import Timer from '@/components/Timer.vue';
 import AvailableDigits from '@/components/AvailableDigits.vue';
+import Leaderboard from '@/components/Leaderboard.vue';
 import DifficultySelector from '@/components/DifficultySelector.vue';
 import { onMounted, onUnmounted } from 'vue';
 

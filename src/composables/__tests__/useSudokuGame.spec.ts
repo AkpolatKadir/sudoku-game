@@ -96,13 +96,13 @@ describe('useSudokuGame - timer', () => {
     expect(s.elapsedSeconds.value).toBe(3);
   });
 
-  it('stops timer and resets on reset', () => {
+  it('stops timer and resets on newGame', () => {
     const s = useSudokuGame();
 
     vi.advanceTimersByTime(5000);
     expect(s.elapsedSeconds.value).toBe(5);
 
-    s.reset();
+    s.newGame();
     expect(s.elapsedSeconds.value).toBe(0);
 
     vi.advanceTimersByTime(1000);
