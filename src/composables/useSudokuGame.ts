@@ -10,7 +10,7 @@ import {
   TIME_BONUS_BASE,
 } from '@/domain/sudoku/constants';
 import { isBetween } from '@/utils';
-import { findConflictingCells, calculateFinalScore } from '@/domain/sudoku/utils';
+import { findConflictingCells, calculateFinalScore, isGameComplete } from '@/domain/sudoku/utils';
 
 function useSudokuGame(options?: { difficulty?: Difficulty }) {
   const puzzle = ref(generatePuzzle(options?.difficulty || DEFAULT_DIFFICULTY));
@@ -24,16 +24,7 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
   // Start timer when game is created
   timer.start();
 
-  const isComplete = computed(() => {
-    return grid.value.every((row, rowIdx) =>
-      row.every((cell, colIdx) => {
-        if (cell.locked) return true;
-
-        const solutionValue = solution.value?.[rowIdx]?.[colIdx];
-        return cell.value === solutionValue && cell.value;
-      }),
-    );
-  });
+  const isComplete = computed(() => isGameComplete(grid.value, solution.value));
 
   const finalScore = computed(() => calculateFinalScore(score.value, timer.elapsedSeconds.value));
 
