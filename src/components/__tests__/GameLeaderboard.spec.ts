@@ -1,15 +1,15 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import GameLeaderboard from '../GameLeaderboard.vue';
 
 vi.mock('@/composables/useLeaderboard', () => ({
   useLeaderboard: vi.fn(() => ({
-    beginnerEntries: ref([]),
-    intermediateEntries: ref([]),
-    hardEntries: ref([]),
-    expertEntries: ref([]),
-    leaderboardEntries: new Map(),
+    beginnerEntries: computed(() => []),
+    intermediateEntries: computed(() => []),
+    hardEntries: computed(() => []),
+    expertEntries: computed(() => []),
+    leaderboardEntries: ref(new Map()),
     addEntry: vi.fn(),
     loadLeaderboard: vi.fn(),
   })),
@@ -25,34 +25,34 @@ describe('GameLeaderboard.vue', () => {
     const mockUseLeaderboard = vi.mocked(useLeaderboard);
 
     mockUseLeaderboard.mockReturnValue({
-      beginnerEntries: ref([
+      beginnerEntries: computed(() => [
         {
           id: '1',
           playerName: 'Alice',
           score: 150,
-          difficulty: 'beginner',
+          difficulty: 'beginner' as const,
           timestamp: 1704470400000,
         },
         {
           id: '2',
           playerName: 'Bob',
           score: 100,
-          difficulty: 'beginner',
+          difficulty: 'beginner' as const,
           timestamp: 1704470400000,
         },
       ]),
-      intermediateEntries: ref([
+      intermediateEntries: computed(() => [
         {
           id: '3',
           playerName: 'Charlie',
           score: 250,
-          difficulty: 'intermediate',
+          difficulty: 'intermediate' as const,
           timestamp: 1704470400000,
         },
       ]),
-      hardEntries: ref([]),
-      expertEntries: ref([]),
-      leaderboardEntries: new Map(),
+      hardEntries: computed(() => []),
+      expertEntries: computed(() => []),
+      leaderboardEntries: ref(new Map()),
       addEntry: vi.fn(),
       loadLeaderboard: vi.fn(),
     });

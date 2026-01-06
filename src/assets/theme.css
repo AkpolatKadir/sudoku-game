@@ -83,16 +83,16 @@
   --cell-size-mobile: 2rem;
   --grid-gap: 0.125rem;
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
-  
+
   /* Border widths */
   --border-width-thin: 1px;
   --border-width-medium: 2px;
-  
+
   /* Component-specific sizes */
   --digit-button-size: 40px;
   --digit-button-size-mobile: 36px;
   --score-box-min-width: 120px;
-  
+
   /* Status colors */
   --color-status-complete-bg: #d4edda;
   --color-status-complete-text: #155724;
@@ -100,7 +100,7 @@
   --color-status-incomplete-bg: #fff3cd;
   --color-status-incomplete-text: #856404;
   --color-status-incomplete-border: #ffeaa7;
-  
+
   /* Media query breakpoints */
   --breakpoint-mobile: 420px;
   --breakpoint-tablet: 768px;
@@ -108,5 +108,5 @@
 }
 
 [data-theme='dark'] {
-// Placeholder for dark theme variables 
+  /* Placeholder for dark theme variables */
 }

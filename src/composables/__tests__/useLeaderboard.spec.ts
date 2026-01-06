@@ -22,7 +22,7 @@ vi.mock('@/domain/leaderboard', () => ({
       const difficulties = new Set(data.entries.map((e: LeaderboardEntry) => e.difficulty));
       for (const diff of difficulties) {
         map.set(
-          diff,
+          diff as Difficulty,
           data.entries.filter((e: LeaderboardEntry) => e.difficulty === diff),
         );
       }

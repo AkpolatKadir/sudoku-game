@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { isGameComplete } from './isGameComplete';
 import type { Grid } from '../types';
 import { createEmptyGrid } from './createEmptyGrid';
