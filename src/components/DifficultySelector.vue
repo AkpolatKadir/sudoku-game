@@ -1,14 +1,19 @@
 <template>
   <div class="difficulty-selector">
     <label for="difficulty">Difficulty:</label>
-    <select id="difficulty" :value="modelValue" @change="handleChange">
+    <select
+      id="difficulty"
+      data-testid="difficulty-select"
+      :value="modelValue"
+      @change="handleChange"
+    >
       <option value="beginner">Beginner</option>
       <option value="intermediate">Intermediate</option>
       <option value="hard">Hard</option>
       <option value="expert">Expert</option>
     </select>
 
-    <button @click="$emit('new-game')">New Game</button>
+    <button data-testid="new-game-button" @click="$emit('new-game')">New Game</button>
   </div>
 </template>
 
