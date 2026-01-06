@@ -5,7 +5,7 @@
       locked: locked,
       empty: value === null,
       selected: selected,
-      wrong: wrong,
+      error: error,
       'correct-flash': correctFlash,
     }"
     :data-row="row"
@@ -28,7 +28,7 @@ import type { Cell } from '@/domain/sudoku/types';
 export type SudokuCellProps = {
   value: Cell['value'];
   locked: Cell['locked'];
-  wrong?: boolean;
+  error?: boolean;
   row: number;
   col: number;
   selected?: boolean | null;
@@ -74,7 +74,7 @@ function emitSelect() {
   background: rgba(43, 138, 239, 0.08);
 }
 
-.sudoku-cell.wrong {
+.sudoku-cell.error {
   background: rgba(248, 113, 113, 0.12);
   border-color: rgba(248, 113, 113, 0.45);
 }

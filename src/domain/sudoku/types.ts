@@ -4,7 +4,7 @@ interface Cell {
   value: number | null;
   locked: boolean;
   /** true when the current value is known to be incorrect compared to the solution */
-  isWrong?: boolean;
+  error?: boolean;
 }
 
 type Grid = Cell[][];

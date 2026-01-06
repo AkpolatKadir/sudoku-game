@@ -31,7 +31,7 @@ describe('useSudokuGame - setValue', () => {
     s.setValue(correctValue);
 
     expect(s.grid.value[0][0].value).toBe(correctValue);
-    expect(s.grid.value[0][0].isWrong).toBe(false);
+    expect(s.grid.value[0][0].error).toBe(false);
     expect(s.score.value).toBe(SCORE_REWARD);
   });
 
@@ -46,7 +46,7 @@ describe('useSudokuGame - setValue', () => {
     s.setValue(wrongValue);
 
     expect(s.grid.value[0][0].value).toBe(wrongValue);
-    expect(s.grid.value[0][0].isWrong).toBe(true);
+    expect(s.grid.value[0][0].error).toBe(true);
     expect(s.score.value).toBe(-SCORE_PENALTY);
   });
 
@@ -62,7 +62,7 @@ describe('useSudokuGame - setValue', () => {
     s.setValue(correctValue);
 
     expect(s.grid.value[0][0].value).toBe(correctValue);
-    expect(s.grid.value[0][0].isWrong).toBe(false);
+    expect(s.grid.value[0][0].error).toBe(false);
     expect(s.score.value).toBe(SCORE_REWARD);
 
     s.selectCell({ row: 0, col: 2 });
@@ -70,7 +70,7 @@ describe('useSudokuGame - setValue', () => {
     s.setValue(wrongValue);
 
     expect(s.grid.value[0][2].value).toBe(wrongValue);
-    expect(s.grid.value[0][2].isWrong).toBe(true);
+    expect(s.grid.value[0][2].error).toBe(true);
     expect(s.score.value).toBe(SCORE_REWARD - SCORE_PENALTY);
   });
 });

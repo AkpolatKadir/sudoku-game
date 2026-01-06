@@ -43,11 +43,11 @@ function hasCorrectLockState(puzzle: Puzzle): boolean {
   return true;
 }
 
-// Verify that no cells are marked as wrong initially
-function hasNoWrongCells(puzzle: Puzzle): boolean {
+// Verify that no cells are marked as error initially
+function hasNoErrorCells(puzzle: Puzzle): boolean {
   for (let r = 0; r < BOARD_SIZE; r++) {
     for (let c = 0; c < BOARD_SIZE; c++) {
-      if (puzzle.grid[r]![c]!.isWrong) return false;
+      if (puzzle.grid[r]![c]!.error) return false;
     }
   }
   return true;
@@ -138,10 +138,10 @@ describe('generatePuzzle', () => {
       expect(hasCorrectLockState(puzzle)).toBe(true);
     });
 
-    it('should have no cells marked as wrong initially', () => {
+    it('should have no cells marked as error initially', () => {
       const puzzle = generatePuzzle('intermediate');
 
-      expect(hasNoWrongCells(puzzle)).toBe(true);
+      expect(hasNoErrorCells(puzzle)).toBe(true);
     });
 
     it('should generate all cell values in valid range (1-9) or null', () => {

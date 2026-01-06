@@ -7,10 +7,10 @@ import type { CellCoordinates, Grid, Cell } from '../types';
  */
 function findConflictingCells(
   grid: Grid,
-  row: number,
-  col: number,
+  coordinates: CellCoordinates,
   value: Cell['value'],
 ): CellCoordinates[] {
+  const { row, col } = coordinates;
   const conflicts: CellCoordinates[] = [];
 
   // Check row for duplicates

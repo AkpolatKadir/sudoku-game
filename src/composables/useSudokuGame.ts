@@ -8,7 +8,6 @@ import {
   BOARD_SIZE,
   SCORE_REWARD,
   SCORE_PENALTY,
-  TIME_BONUS_BASE,
 } from '@/domain/sudoku/constants';
 import { isBetween } from '@/utils';
 import { findConflictingCells, calculateFinalScore, isGameComplete } from '@/domain/sudoku/utils';
@@ -31,18 +30,16 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
   const timer = useTimer();
   const { addEntry } = useLeaderboard();
 
-  // Start timer when game is created
   timer.start();
 
   const isComplete = computed(() => isGameComplete(grid.value, solution.value));
 
   const finalScore = computed(() => calculateFinalScore(score.value, timer.elapsedSeconds.value));
 
-  // Stop the timer and save to leaderboard when game is complete
   watch(isComplete, (complete) => {
     if (complete) {
       timer.stop();
-      // Save to leaderboard with default player name
+
       addEntry({
         id: userId,
         playerName: username,
@@ -61,9 +58,8 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     const cell = grid.value[row]?.[col];
     if (!cell || cell.locked) return;
 
-    // Prevent selection of cells with correct values
-    const correctValue = solution.value?.[row]?.[col] ?? null;
-    if (cell.value === correctValue && cell.value !== null && cell.value !== 0) return;
+    // Prevent selecting cells with correct values
+    if (!cell.error && cell.value) return;
 
     flashingCell.value = null;
     selected.value = { row, col };
@@ -88,14 +84,14 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
 
     const isCorrect = newValue === correctValue;
 
-    grid.value[row][col] = { ...cell, value: newValue, isWrong: !isCorrect };
+    grid.value[row][col] = { ...cell, value: newValue, error: !isCorrect };
 
     // Mark conflicting cells if the value creates duplicates
-    const conflicts = findConflictingCells(grid.value, row, col, newValue);
+    const conflicts = findConflictingCells(grid.value, selected.value, newValue);
     conflicts.forEach(({ row: conflictRow, col: conflictCol }) => {
       const conflictCell = grid.value[conflictRow]?.[conflictCol];
       if (conflictCell) {
-        grid.value[conflictRow][conflictCol] = { ...conflictCell, isWrong: true };
+        grid.value[conflictRow][conflictCol] = { ...conflictCell, error: true };
       }
     });
 

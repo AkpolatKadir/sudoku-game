@@ -6,7 +6,7 @@ import { BOARD_SIZE, BOARD_AREA } from './constants';
 
 function generateFullSolution(): number[][] {
   const emptyGrid: Grid = range(9).map(() =>
-    range(9).map(() => ({ value: null, locked: false, isWrong: false })),
+    range(9).map(() => ({ value: null, locked: false, error: false })),
   );
 
   return solvePuzzle({ grid: emptyGrid });
@@ -31,7 +31,7 @@ function generatePuzzle(difficulty: Difficulty): Puzzle {
     range(BOARD_SIZE).map((c) => ({
       value: solution[r]?.[c] ?? null,
       locked: true,
-      isWrong: false,
+      error: false,
     })),
   );
 

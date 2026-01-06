@@ -37,7 +37,7 @@ describe('isGameComplete()', () => {
     expect(isGameComplete(grid, mockSolution)).toBe(true);
   });
 
-  it('returns false when one cell has wrong value', () => {
+  it('returns false when one cell has error value', () => {
     const grid = createSolvedGrid(mockSolution);
 
     grid[4][4].value = grid[4][3].value;

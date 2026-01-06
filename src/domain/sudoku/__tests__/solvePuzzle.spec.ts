@@ -7,7 +7,7 @@ import { BOARD_SIZE, SUBGRID_SIZE } from '../constants';
 // Helper function to create an empty puzzle
 function createEmptyPuzzle(): Puzzle {
   const grid: Grid = range(BOARD_SIZE).map(() =>
-    range(BOARD_SIZE).map(() => ({ value: null, locked: false, isWrong: false })),
+    range(BOARD_SIZE).map(() => ({ value: null, locked: false, error: false })),
   );
   return { grid };
 }
@@ -16,7 +16,7 @@ function createEmptyPuzzle(): Puzzle {
 function createPartialPuzzle(values: { row: number; col: number; value: number }[]): Puzzle {
   const puzzle = createEmptyPuzzle();
   values.forEach(({ row, col, value }) => {
-    puzzle.grid[row]![col] = { value, locked: true, isWrong: false };
+    puzzle.grid[row]![col] = { value, locked: true, error: false };
   });
   return puzzle;
 }

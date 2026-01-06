@@ -1,16 +1,20 @@
 <template>
   <div class="sudoku-grid" role="grid" aria-label="Sudoku board">
-    <div v-for="(row, rIndex) in grid" :key="rIndex" class="sudoku-row" role="row">
+    <div v-for="(row, rIndex) in props.grid" :key="rIndex" class="sudoku-row" role="row">
       <SudokuCell
         v-for="(cell, cIndex) in row"
         :key="cIndex"
         :value="cell.value"
         :locked="cell.locked"
-        :wrong="cell.isWrong"
+        :error="cell.error"
         :row="rIndex"
         :col="cIndex"
-        :selected="selected && selected.row === rIndex && selected.col === cIndex"
-        :correct-flash="flashingCell && flashingCell.row === rIndex && flashingCell.col === cIndex"
+        :selected="props.selected && props.selected.row === rIndex && props.selected.col === cIndex"
+        :correct-flash="
+          props.flashingCell &&
+          props.flashingCell.row === rIndex &&
+          props.flashingCell.col === cIndex
+        "
         @select="(coords) => emit('select', coords)"
       />
     </div>
@@ -27,7 +31,6 @@ export type SudokuGridProps = {
   flashingCell?: CellCoordinates | null;
 };
 const props = defineProps<SudokuGridProps>();
-const { grid, selected, flashingCell } = props;
 const emit = defineEmits<{
   (e: 'select', coords: CellCoordinates): void;
 }>();

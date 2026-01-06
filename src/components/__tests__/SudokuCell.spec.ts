@@ -65,10 +65,10 @@ describe('SudokuCell', () => {
     expect(wrapper.attributes('data-testid')).toBe('cell-6-7');
   });
 
-  it('applies "wrong" class when wrong prop is true', () => {
-    const wrapper = setup({ value: 2, row: 1, col: 1, wrong: true });
+  it('applies "error" class when error prop is true', () => {
+    const wrapper = setup({ value: 2, row: 1, col: 1, error: true });
 
-    expect(wrapper.classes()).toContain('wrong');
+    expect(wrapper.classes()).toContain('error');
     expect(wrapper.text()).toContain('2');
   });
 });

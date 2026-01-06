@@ -50,7 +50,7 @@ describe('AvailableDigits', () => {
       row.map((cell) => ({
         ...cell,
         value: 1,
-        isWrong: false,
+        error: false,
       })),
     );
 
@@ -69,27 +69,27 @@ describe('AvailableDigits', () => {
     }
   });
 
-  it.skip('does not count wrong cells when determining digit availability', () => {
-    const gridWithWrongDigits = mockGrid.map((row) =>
+  it.skip('does not count error cells when determining digit availability', () => {
+    const gridWithErrorDigits = mockGrid.map((row) =>
       row.map((cell) => ({
         ...cell,
         value: 1,
-        isWrong: true,
+        error: true,
       })),
     );
 
-    const wrapper = setup(gridWithWrongDigits);
+    const wrapper = setup(gridWithErrorDigits);
     const button1 = wrapper.find('[data-testid="digit-button-1"]');
 
     expect(button1.attributes('disabled')).toBeUndefined();
   });
 
-  it.skip('correctly handles mix of correct and wrong cells', () => {
+  it.skip('correctly handles mix of correct and error cells', () => {
     const gridWithMixedCells = mockGrid.map((row, rowIndex) =>
       row.map((cell, colIndex) => ({
         ...cell,
         value: 1,
-        isWrong: rowIndex === 0 && colIndex === 0, // First cell is wrong
+        error: rowIndex === 0 && colIndex === 0, // First cell has error
       })),
     );
 
@@ -105,7 +105,7 @@ describe('AvailableDigits', () => {
       row.map((cell, colIndex) => ({
         ...cell,
         value: rowIndex * 9 + colIndex < 9 ? 1 : 2,
-        isWrong: false,
+        error: false,
       })),
     );
 

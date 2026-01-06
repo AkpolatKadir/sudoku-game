@@ -33,7 +33,7 @@ const flatGrid = computed(() => props.grid.flat());
 
 function isDigitAvailable(digit: number): boolean {
   const totalOccurrences = flatGrid.value.filter(
-    (cell: Cell) => cell.value === digit && !cell.isWrong,
+    (cell: Cell) => cell.value === digit && !cell.error,
   );
 
   return !(totalOccurrences.length === BOARD_SIZE);
