@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Leaderboard.vue > should match snapshot with populated data 1`] = `
+exports[`GameLeaderboard.vue > should match snapshot with populated data 1`] = `
 "<div data-v-ecd79b03="" class="leaderboard" data-testid="leaderboard">
   <h2 data-v-ecd79b03="" data-testid="leaderboard-heading">Leaderboard</h2>
   <div data-v-ecd79b03="" class="leaderboard-container">

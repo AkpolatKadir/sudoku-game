@@ -36,6 +36,7 @@ export class LeaderboardStorage {
       if (b.score !== a.score) {
         return b.score - a.score;
       }
+
       return a.timestamp - b.timestamp;
     });
 
@@ -63,6 +64,7 @@ export class LeaderboardStorage {
     const leaderboard = this.load();
     const newLeaderboard = leaderboard.entries.filter((e) => e.id !== entryId);
     this.save({ entries: newLeaderboard });
+
     return { entries: newLeaderboard };
   }
 
@@ -71,6 +73,7 @@ export class LeaderboardStorage {
    */
   static getByDifficulty(difficulty: Difficulty): LeaderboardEntry[] {
     const leaderboard = this.load();
+
     return leaderboard.entries
       .filter((e) => e.difficulty === difficulty)
       .slice(0, MAX_ENTRIES_PER_DIFFICULTY);

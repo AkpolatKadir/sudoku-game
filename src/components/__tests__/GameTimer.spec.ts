@@ -1,12 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { ref } from 'vue';
-import Timer, { type TimerProps } from '../Timer.vue';
+import GameTimer, { type TimerProps } from '../GameTimer.vue';
 
-describe('Timer', () => {
+describe('GameTimer', () => {
   const setup = (props: Partial<TimerProps> = {}) => {
     const defaultProps: TimerProps = { elapsedSeconds: 0 };
-    return mount(Timer, { props: { ...defaultProps, ...props } });
+
+    return mount(GameTimer, { props: { ...defaultProps, ...props } });
   };
 
   it('should format time as hh:mm:ss', () => {

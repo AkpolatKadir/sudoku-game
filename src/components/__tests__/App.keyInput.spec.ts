@@ -5,6 +5,7 @@ import { mockGrid } from '@/domain/sudoku/mocks/sudoku-grid';
 
 vi.mock('@/composables/useSudokuGame', () => {
   const { ref } = require('vue');
+
   return {
     useSudokuGame: () => {
       const grid = ref(mockGrid);

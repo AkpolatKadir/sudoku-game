@@ -17,15 +17,15 @@
       </div>
 
       <div class="game-info">
-        <Score :score="game.score" />
-        <Timer :elapsed-seconds="game.elapsedSeconds" />
+        <GameScore :score="game.score" />
+        <GameTimer :elapsed-seconds="game.elapsedSeconds" />
         <div v-if="game.isComplete.value" class="final-score">
           <h4>Final Score</h4>
           <div class="final-score-value">{{ game.finalScore.value }}</div>
         </div>
       </div>
 
-      <Leaderboard />
+      <GameLeaderboard />
     </div>
   </main>
 </template>
@@ -33,10 +33,10 @@
 <script setup lang="ts">
 import { useSudokuGame } from '@/composables/useSudokuGame';
 import SudokuGrid from '@/components/SudokuGrid.vue';
-import Score from '@/components/Score.vue';
-import Timer from '@/components/Timer.vue';
+import GameScore from '@/components/GameScore.vue';
+import GameTimer from '@/components/GameTimer.vue';
 import AvailableDigits from '@/components/AvailableDigits.vue';
-import Leaderboard from '@/components/Leaderboard.vue';
+import GameLeaderboard from '@/components/GameLeaderboard.vue';
 import DifficultySelector from '@/components/DifficultySelector.vue';
 import { onMounted, onUnmounted } from 'vue';
 

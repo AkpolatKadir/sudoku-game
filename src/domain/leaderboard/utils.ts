@@ -8,6 +8,7 @@ export function loadLeaderboard(): Leaderboard {
     if (!stored) {
       return { entries: [] };
     }
+
     return JSON.parse(stored);
   } catch {
     return { entries: [] };
@@ -51,6 +52,7 @@ export function updateLeaderboard(entry: LeaderboardEntry): Leaderboard {
 
 export function getTopEntriesByDifficulty(difficulty: Difficulty): LeaderboardEntry[] {
   const leaderboard = loadLeaderboard();
+
   return leaderboard.entries
     .filter((e) => e.difficulty === difficulty)
     .slice(0, MAX_ENTRIES_PER_DIFFICULTY);

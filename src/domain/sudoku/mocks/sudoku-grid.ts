@@ -1,4 +1,4 @@
-import type { Grid, Cell } from '../types';
+import type { Grid } from '../types';
 
 const mockGrid: Grid = [
   [

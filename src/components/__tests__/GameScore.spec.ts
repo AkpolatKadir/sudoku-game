@@ -1,9 +1,9 @@
 import { mount } from '@vue/test-utils';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { ref, nextTick } from 'vue';
-import Score from '../Score.vue';
+import GameScore from '../GameScore.vue';
 
-describe('Score.vue', () => {
+describe('GameScore.vue', () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
@@ -14,7 +14,7 @@ describe('Score.vue', () => {
 
   it('should render the score and flash on change', async () => {
     const score = ref(0);
-    const wrapper = mount(Score, { props: { score } });
+    const wrapper = mount(GameScore, { props: { score } });
 
     expect(wrapper.text()).toContain('0');
 

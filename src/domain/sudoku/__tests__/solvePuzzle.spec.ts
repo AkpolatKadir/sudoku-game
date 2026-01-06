@@ -9,6 +9,7 @@ function createEmptyPuzzle(): Puzzle {
   const grid: Grid = range(BOARD_SIZE).map(() =>
     range(BOARD_SIZE).map(() => ({ value: null, locked: false, error: false })),
   );
+
   return { grid };
 }
 
@@ -18,6 +19,7 @@ function createPartialPuzzle(values: { row: number; col: number; value: number }
   values.forEach(({ row, col, value }) => {
     puzzle.grid[row]![col] = { value, locked: true, error: false };
   });
+
   return puzzle;
 }
 
@@ -31,6 +33,7 @@ function hasValidRows(board: number[][]): boolean {
       if (!seen.has(i)) return false;
     }
   }
+
   return true;
 }
 
@@ -44,6 +47,7 @@ function hasValidColumns(board: number[][]): boolean {
       if (!seen.has(i)) return false;
     }
   }
+
   return true;
 }
 
@@ -64,6 +68,7 @@ function hasValidSubgrids(board: number[][]): boolean {
       }
     }
   }
+
   return true;
 }
 
@@ -81,6 +86,7 @@ function hasNoEmptyCells(board: number[][]): boolean {
       }
     }
   }
+
   return true;
 }
 
@@ -96,6 +102,7 @@ function preservesLockedValues(puzzle: Puzzle, solution: number[][]): boolean {
       }
     }
   }
+
   return true;
 }
 
@@ -171,7 +178,7 @@ describe('solvePuzzle', () => {
     it('should produce solution with no duplicate numbers in any row, column, or 3x3 subgrid', () => {
       const puzzle = createEmptyPuzzle();
       const solution = solvePuzzle(puzzle);
-      isValidSolution(solution);
+      expect(isValidSolution(solution)).toBe(true);
     });
   });
 

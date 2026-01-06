@@ -12,6 +12,7 @@ function isGameComplete(grid: Grid, solution: number[][]): boolean {
       if (cell.locked) return true;
 
       const solutionValue = solution?.[rowIdx]?.[colIdx];
+
       return cell.value === solutionValue && cell.value;
     }),
   );

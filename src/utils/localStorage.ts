@@ -19,6 +19,7 @@ class LocalStorage<T> {
       if (!stored) {
         return null;
       }
+
       return JSON.parse(stored) as T;
     } catch {
       return null;

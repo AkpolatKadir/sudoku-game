@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { ref } from 'vue';
-import Leaderboard from '../Leaderboard.vue';
+import GameLeaderboard from '../GameLeaderboard.vue';
 
 vi.mock('@/composables/useLeaderboard', () => ({
   useLeaderboard: vi.fn(() => ({
@@ -15,7 +15,7 @@ vi.mock('@/composables/useLeaderboard', () => ({
   })),
 }));
 
-describe('Leaderboard.vue', () => {
+describe('GameLeaderboard.vue', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -57,7 +57,7 @@ describe('Leaderboard.vue', () => {
       loadLeaderboard: vi.fn(),
     });
 
-    const wrapper = mount(Leaderboard);
+    const wrapper = mount(GameLeaderboard);
     expect(wrapper.html()).toMatchSnapshot();
   });
 });

@@ -11,6 +11,7 @@ vi.mock('@/domain/leaderboard', () => ({
       const leaderboard = stored ? JSON.parse(stored) : { entries: [] };
       leaderboard.entries.push(entry);
       localStorage.setItem('sudoku-leaderboard', JSON.stringify(leaderboard));
+
       return leaderboard;
     }),
     getAllByDifficulty: vi.fn(() => {
@@ -25,6 +26,7 @@ vi.mock('@/domain/leaderboard', () => ({
           data.entries.filter((e: LeaderboardEntry) => e.difficulty === diff),
         );
       }
+
       return map;
     }),
   },

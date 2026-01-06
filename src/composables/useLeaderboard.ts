@@ -4,7 +4,7 @@ import type { LeaderboardEntry } from '@/domain/leaderboard/types';
 import type { Difficulty } from '@/domain/sudoku/types';
 
 function useLeaderboard() {
-  let leaderboardEntries = ref<Map<Difficulty, LeaderboardEntry[]>>(new Map());
+  const leaderboardEntries = ref<Map<Difficulty, LeaderboardEntry[]>>(new Map());
 
   function loadLeaderboard() {
     leaderboardEntries.value = LeaderboardStorage.getAllByDifficulty();

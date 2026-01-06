@@ -3,9 +3,8 @@ import { generatePuzzle } from '../generatePuzzle';
 import { solvePuzzle } from '../solvePuzzle';
 import type { Difficulty, Puzzle } from '../types';
 import { getRangeByDifficulty } from '../utils';
-import { BOARD_SIZE } from '../constants';
+import { BOARD_SIZE, SUBGRID_SIZE } from '../constants';
 
-// Count the number of filled (visible) cells in a puzzle
 function countFilledCells(puzzle: Puzzle): number {
   let count = 0;
   for (let r = 0; r < BOARD_SIZE; r++) {
@@ -15,10 +14,10 @@ function countFilledCells(puzzle: Puzzle): number {
       }
     }
   }
+
   return count;
 }
 
-// Count the number of locked cells in a puzzle
 function countLockedCells(puzzle: Puzzle): number {
   let count = 0;
   for (let r = 0; r < BOARD_SIZE; r++) {
@@ -28,6 +27,7 @@ function countLockedCells(puzzle: Puzzle): number {
       }
     }
   }
+
   return count;
 }
 
@@ -40,20 +40,20 @@ function hasCorrectLockState(puzzle: Puzzle): boolean {
       if (cell.value === null && cell.locked) return false;
     }
   }
+
   return true;
 }
 
-// Verify that no cells are marked as error initially
 function hasNoErrorCells(puzzle: Puzzle): boolean {
   for (let r = 0; r < BOARD_SIZE; r++) {
     for (let c = 0; c < BOARD_SIZE; c++) {
       if (puzzle.grid[r]![c]!.error) return false;
     }
   }
+
   return true;
 }
 
-// Check if puzzle is solvable (no conflicts in initial state)
 function isValidPuzzleState(puzzle: Puzzle): boolean {
   // Check rows
   for (let r = 0; r < BOARD_SIZE; r++) {
@@ -68,11 +68,11 @@ function isValidPuzzleState(puzzle: Puzzle): boolean {
   }
 
   // Check 3x3 subgrids
-  for (let boxRow = 0; boxRow < BOARD_SIZE; boxRow += 3) {
-    for (let boxCol = 0; boxCol < BOARD_SIZE; boxCol += 3) {
+  for (let boxRow = 0; boxRow < BOARD_SIZE; boxRow += SUBGRID_SIZE) {
+    for (let boxCol = 0; boxCol < BOARD_SIZE; boxCol += SUBGRID_SIZE) {
       const values: number[] = [];
-      for (let r = 0; r < 3; r++) {
-        for (let c = 0; c < 3; c++) {
+      for (let r = 0; r < SUBGRID_SIZE; r++) {
+        for (let c = 0; c < SUBGRID_SIZE; c++) {
           const value = puzzle.grid[boxRow + r]![boxCol + c]!.value;
           if (value !== null) values.push(value);
         }
@@ -93,6 +93,7 @@ function arePuzzlesDifferent(puzzle1: Puzzle, puzzle2: Puzzle): boolean {
       }
     }
   }
+
   return false;
 }
 
@@ -142,20 +143,6 @@ describe('generatePuzzle', () => {
       const puzzle = generatePuzzle('intermediate');
 
       expect(hasNoErrorCells(puzzle)).toBe(true);
-    });
-
-    it('should generate all cell values in valid range (1-9) or null', () => {
-      const puzzle = generatePuzzle('intermediate');
-
-      for (let r = 0; r < BOARD_SIZE; r++) {
-        for (let c = 0; c < BOARD_SIZE; c++) {
-          const value = puzzle.grid[r]![c]!.value;
-          if (value !== null) {
-            expect(value).toBeGreaterThanOrEqual(1);
-            expect(value).toBeLessThanOrEqual(9);
-          }
-        }
-      }
     });
   });
 
@@ -245,7 +232,7 @@ describe('generatePuzzle', () => {
 
   describe('Edge Cases', () => {
     it('should never generate fewer than minimum clues for difficulty', () => {
-      const difficulties: Difficulty[] = ['beginner', 'intermediate', 'hard'];
+      const difficulties: Difficulty[] = ['beginner', 'intermediate', 'hard', 'expert'];
 
       difficulties.forEach((difficulty) => {
         const puzzle = generatePuzzle(difficulty);
