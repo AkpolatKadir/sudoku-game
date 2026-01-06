@@ -16,18 +16,18 @@ describe('isGameComplete()', () => {
     return grid;
   };
 
-  it('returns false for empty grid', () => {
+  it('should return false for empty grid', () => {
     const grid = createEmptyGrid();
     expect(isGameComplete(grid, mockSolution)).toBe(false);
   });
 
-  it('returns true when all cells match solution', () => {
+  it('should return true when all cells match solution', () => {
     const grid = createSolvedGrid(mockSolution);
 
     expect(isGameComplete(grid, mockSolution)).toBe(true);
   });
 
-  it('returns false when one cell has error value', () => {
+  it('should return false when one cell has error value', () => {
     const grid = createSolvedGrid(mockSolution);
 
     grid[4][4].value = grid[4][3].value;
@@ -35,7 +35,7 @@ describe('isGameComplete()', () => {
     expect(isGameComplete(grid, mockSolution)).toBe(false);
   });
 
-  it('returns false when a cell is empty', () => {
+  it('should return false when a cell is empty', () => {
     const grid = createSolvedGrid(mockSolution);
 
     grid[2][3].value = null; // Empty cell
@@ -43,7 +43,7 @@ describe('isGameComplete()', () => {
     expect(isGameComplete(grid, mockSolution)).toBe(false);
   });
 
-  it('returns false with incomplete mock grid', () => {
+  it('should return false with incomplete mock grid', () => {
     expect(isGameComplete(mockGrid, mockSolution)).toBe(false);
   });
 });

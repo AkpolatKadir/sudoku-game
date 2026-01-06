@@ -4,7 +4,7 @@ import { mockGrid, mockSolution } from '@/domain/sudoku/mocks/sudoku-grid';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 describe('useSudokuGame - selectCell bounds', () => {
-  it('ignores out-of-bounds selection and allows valid selection', () => {
+  it('should ignore out-of-bounds selection and allow valid selection', () => {
     const s = useSudokuGame();
     s.grid.value = JSON.parse(JSON.stringify(mockGrid));
 
@@ -20,7 +20,7 @@ describe('useSudokuGame - selectCell bounds', () => {
 });
 
 describe('useSudokuGame - setValue', () => {
-  it('increases score on correct move', () => {
+  it('should increase score on correct move', () => {
     const s = useSudokuGame();
     s.grid.value = JSON.parse(JSON.stringify(mockGrid));
     s.solution.value = JSON.parse(JSON.stringify(mockSolution));
@@ -35,7 +35,7 @@ describe('useSudokuGame - setValue', () => {
     expect(s.score.value).toBe(SCORE_REWARD);
   });
 
-  it('decreases score on wrong move', () => {
+  it('should decrease score on wrong move', () => {
     const s = useSudokuGame();
     s.grid.value = JSON.parse(JSON.stringify(mockGrid));
     s.solution.value = JSON.parse(JSON.stringify(mockSolution));
@@ -50,7 +50,7 @@ describe('useSudokuGame - setValue', () => {
     expect(s.score.value).toBe(-SCORE_PENALTY);
   });
 
-  it('accumulates score on valid and invalid moves', () => {
+  it('should accumulate score on valid and invalid moves', () => {
     const s = useSudokuGame();
     s.grid.value = JSON.parse(JSON.stringify(mockGrid));
     s.solution.value = JSON.parse(JSON.stringify(mockSolution));
@@ -84,7 +84,7 @@ describe('useSudokuGame - timer', () => {
     vi.useRealTimers();
   });
 
-  it('starts timer and increments elapsed seconds', () => {
+  it('should start timer and increment elapsed seconds', () => {
     const s = useSudokuGame();
 
     expect(s.elapsedSeconds.value).toBe(0);
@@ -96,7 +96,7 @@ describe('useSudokuGame - timer', () => {
     expect(s.elapsedSeconds.value).toBe(3);
   });
 
-  it('stops timer and resets on newGame', () => {
+  it('should stop timer and reset on newGame', () => {
     const s = useSudokuGame();
 
     vi.advanceTimersByTime(5000);

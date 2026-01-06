@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { ref, nextTick } from 'vue';
 import Score from '../Score.vue';
 
@@ -12,7 +12,7 @@ describe('Score.vue', () => {
     vi.useRealTimers();
   });
 
-  it('renders the score and flashes on change', async () => {
+  it('should render the score and flash on change', async () => {
     const score = ref(0);
     const wrapper = mount(Score, { props: { score } });
 

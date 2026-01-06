@@ -1,24 +1,25 @@
+import { describe, expect, it } from 'vitest';
 import { isBetween } from './utils';
 
 describe('isBetween()', () => {
-  test('defaults to inclusive', () => {
+  it('should default to inclusive', () => {
     expect(isBetween(5, 1, 9)).toBe(true);
     expect(isBetween(1, 1, 9)).toBe(true);
     expect(isBetween(9, 1, 9)).toBe(true);
   });
 
-  test('exclusive comparison', () => {
+  it('should use exclusive comparison when specified', () => {
     expect(isBetween(1, 1, 9, false)).toBe(false);
     expect(isBetween(5, 1, 9, false)).toBe(true);
     expect(isBetween(9, 1, 9, false)).toBe(false);
   });
 
-  test('works with reversed bounds', () => {
+  it('should work with reversed bounds', () => {
     expect(isBetween(5, 9, 1)).toBe(true);
     expect(isBetween(1, 9, 1)).toBe(true);
   });
 
-  test('returns false for non-finite numbers', () => {
+  it('should return false for non-finite numbers', () => {
     expect(isBetween(NaN, 1, 9)).toBe(false);
     expect(isBetween(5, NaN, 9)).toBe(false);
   });

@@ -32,7 +32,7 @@ vi.mock('@/composables/useSudokuGame', () => {
 });
 
 describe('App keyboard input', () => {
-  it('sets the selected cell when pressing a number key', async () => {
+  it('should set the selected cell when pressing a number key', async () => {
     const wrapper = mount(App);
 
     const ev = new KeyboardEvent('keydown', { key: '5' });
@@ -43,7 +43,7 @@ describe('App keyboard input', () => {
     expect(cell.text()).toContain('5');
   });
 
-  it('displays the score next to the grid', () => {
+  it('should display the score next to the grid', () => {
     const wrapper = mount(App);
     expect(wrapper.text()).toContain('Score');
     expect(wrapper.text()).toContain('0');

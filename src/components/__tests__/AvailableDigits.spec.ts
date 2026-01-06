@@ -13,12 +13,12 @@ describe('AvailableDigits', () => {
     });
   };
 
-  it('matches snapshot', () => {
+  it('should match snapshot', () => {
     const wrapper = setup();
     expect(wrapper.html()).toMatchSnapshot();
   });
 
-  it('emits select event with correct digit when button is clicked', async () => {
+  it('should emit select event with correct digit when button is clicked', async () => {
     const wrapper = setup();
     const button = wrapper.find('[data-testid="digit-button-5"]');
 
@@ -29,7 +29,7 @@ describe('AvailableDigits', () => {
     expect(emitted?.[0]?.[0]).toBe(5);
   });
 
-  it('emits correct digit for each button', async () => {
+  it('should emit correct digit for each button', async () => {
     const wrapper = setup();
 
     for (let digit = 1; digit <= 9; digit++) {
@@ -45,7 +45,7 @@ describe('AvailableDigits', () => {
     });
   });
 
-  it('disables button when digit appears 9 times in grid', async () => {
+  it('should disable button when digit appears 9 times in grid', async () => {
     const gridWithFullDigit = mockGrid.map((row) =>
       row.map((cell) => ({
         ...cell,
@@ -99,7 +99,7 @@ describe('AvailableDigits', () => {
     expect(button1.attributes('disabled')).toBeUndefined();
   });
 
-  it('disabled buttons cannot be clicked', async () => {
+  it('should not allow disabled buttons to be clicked', async () => {
     // Create a grid where digit 1 appears 9 times
     const gridWithFullDigit = mockGrid.map((row, rowIndex) =>
       row.map((cell, colIndex) => ({

@@ -9,7 +9,7 @@ describe('SudokuCell', () => {
     return mount(SudokuCell, { props: { ...defaultProps, ...props } });
   };
 
-  it('renders a value when provided and is not empty', () => {
+  it('should render a value when provided and is not empty', () => {
     const wrapper = setup({ value: 5, row: 0, col: 1 });
 
     expect(wrapper.text()).toContain('5');
@@ -21,7 +21,7 @@ describe('SudokuCell', () => {
     expect(wrapper.attributes('data-testid')).toBe('cell-0-1');
   });
 
-  it('renders empty state when value is null', () => {
+  it('should render empty state when value is null', () => {
     const wrapper = setup({ value: null, row: 2, col: 3 });
 
     expect(wrapper.text()).toBe('');
@@ -32,7 +32,7 @@ describe('SudokuCell', () => {
     expect(wrapper.attributes('data-testid')).toBe('cell-2-3');
   });
 
-  it('renders locked style and aria attribute when locked', () => {
+  it('should render locked style and aria attribute when locked', () => {
     const wrapper = setup({ value: 8, locked: true, row: 4, col: 5 });
 
     expect(wrapper.classes()).toContain('locked');
@@ -41,7 +41,7 @@ describe('SudokuCell', () => {
     expect(wrapper.attributes('data-testid')).toBe('cell-4-5');
   });
 
-  it('emits select when clicked and not locked', async () => {
+  it('should emit select when clicked and not locked', async () => {
     const wrapper = setup({ value: 7, locked: false, row: 1, col: 2 });
 
     await wrapper.trigger('click');
@@ -50,7 +50,7 @@ describe('SudokuCell', () => {
     expect(emitted?.[0]?.[0]).toEqual({ row: 1, col: 2 });
   });
 
-  it('does not emit select when locked', async () => {
+  it('should not emit select when locked', async () => {
     const wrapper = setup({ value: 9, locked: true, row: 3, col: 4 });
 
     await wrapper.trigger('click');
@@ -58,14 +58,14 @@ describe('SudokuCell', () => {
     expect(wrapper.emitted('select')).toBeUndefined();
   });
 
-  it('applies "selected" class when selected is true', () => {
+  it('should apply "selected" class when selected is true', () => {
     const wrapper = setup({ value: null, row: 6, col: 7, selected: true });
 
     expect(wrapper.classes()).toContain('selected');
     expect(wrapper.attributes('data-testid')).toBe('cell-6-7');
   });
 
-  it('applies "error" class when error prop is true', () => {
+  it('should apply "error" class when error prop is true', () => {
     const wrapper = setup({ value: 2, row: 1, col: 1, error: true });
 
     expect(wrapper.classes()).toContain('error');

@@ -10,7 +10,7 @@ describe('SudokuGrid', () => {
     return mount(SudokuGrid, { props: { ...defaultProps, ...props } });
   };
 
-  it('passes selected prop to the appropriate cell', () => {
+  it('should pass selected prop to the appropriate cell', () => {
     const selected = { row: 2, col: 4 };
 
     const wrapper = setup({ selected });
@@ -20,7 +20,7 @@ describe('SudokuGrid', () => {
     expect(target.classes()).toContain('selected');
   });
 
-  it('emits select when a child cell emits select', async () => {
+  it('should emit select when a child cell emits select', async () => {
     const wrapper = setup();
 
     const target = wrapper.find('[data-testid="cell-5-6"]');
@@ -31,7 +31,7 @@ describe('SudokuGrid', () => {
     expect(emitted?.[0]?.[0]).toEqual({ row: 5, col: 6 });
   });
 
-  it('only the exact selected cell has selected prop true', () => {
+  it('should only have selected prop true for the exact selected cell', () => {
     const selected = { row: 1, col: 1 };
 
     const wrapper = setup({ selected });
