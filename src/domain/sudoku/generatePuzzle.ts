@@ -1,13 +1,11 @@
 import { solvePuzzle } from './solvePuzzle';
 import type { Grid, Puzzle, Difficulty } from './types';
 import { range, shuffle } from '@/utils';
-import { getRangeByDifficulty } from './utils';
+import { createEmptyGrid, getRangeByDifficulty } from './utils';
 import { BOARD_SIZE, BOARD_AREA } from './constants';
 
 function generateFullSolution(): number[][] {
-  const emptyGrid: Grid = range(9).map(() =>
-    range(9).map(() => ({ value: null, locked: false, error: false })),
-  );
+  const emptyGrid: Grid = createEmptyGrid();
 
   return solvePuzzle({ grid: emptyGrid });
 }

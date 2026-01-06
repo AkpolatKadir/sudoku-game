@@ -1,19 +1,9 @@
 import { isGameComplete } from './isGameComplete';
 import type { Grid } from '../types';
+import { createEmptyGrid } from './createEmptyGrid';
 import { mockGrid, mockSolution } from '../mocks/sudoku-grid';
 
 describe('isGameComplete()', () => {
-  // Helper to create an empty grid
-  function createEmptyGrid(): Grid {
-    return Array(9)
-      .fill(null)
-      .map(() =>
-        Array(9)
-          .fill(null)
-          .map(() => ({ value: null, locked: false })),
-      );
-  }
-
   const createSolvedGrid = (solution: number[][]): Grid => {
     const grid = createEmptyGrid();
 

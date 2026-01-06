@@ -1,19 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { findConflictingCells } from './findConflictingCells';
-import type { Grid } from '../types';
+import { createEmptyGrid } from './createEmptyGrid';
 
 describe('findConflictingCells()', () => {
-  // Helper to create an empty grid
-  function createEmptyGrid(): Grid {
-    return Array(9)
-      .fill(null)
-      .map(() =>
-        Array(9)
-          .fill(null)
-          .map(() => ({ value: null, locked: false })),
-      );
-  }
-
   it('should return empty array when no conflicts exist', () => {
     const grid = createEmptyGrid();
     grid[0][0].value = 5;
