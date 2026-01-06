@@ -11,7 +11,7 @@ describe('AvailableDigits', () => {
     const defaultGrid = mockGrid;
 
     return mount(AvailableDigits, {
-      props: { grid: gridOverride || defaultGrid } as any,
+      props: { grid: gridOverride || defaultGrid },
     });
   };
 

@@ -5,19 +5,20 @@ import App from '@/App.vue';
 import { mockGrid as initialMockGrid } from '@/domain/sudoku/mocks/sudoku-grid';
 import { createEmptyGrid } from '@/domain/sudoku/utils';
 import { BOARD_SIZE } from '@/domain/sudoku/constants';
+import type { CellCoordinates } from '@/domain/sudoku';
 
-let mockConflicts = ref<any[]>([]);
-let mockIsComplete = ref(false);
-let mockScore = ref(0);
+const mockConflicts = ref<CellCoordinates[]>([]);
+const mockIsComplete = ref(false);
+const mockScore = ref(0);
 let mockFinalScore = computed(() => mockScore.value);
-let mockGrid = ref(initialMockGrid);
-let mockSelected = ref({ row: 0, col: 0 });
-let mockElapsedSeconds = ref(0);
-let mockHintsUsed = ref(0);
-let mockSetValue = vi.fn();
-let mockSelectCell = vi.fn();
-let mockNewGame = vi.fn();
-let mockGetHint = vi.fn();
+const mockGrid = ref(initialMockGrid);
+const mockSelected = ref({ row: 0, col: 0 });
+const mockElapsedSeconds = ref(0);
+const mockHintsUsed = ref(0);
+const mockSetValue = vi.fn();
+const mockSelectCell = vi.fn();
+const mockNewGame = vi.fn();
+const mockGetHint = vi.fn();
 
 vi.mock('@/composables/useSudokuGame', () => {
   return {
