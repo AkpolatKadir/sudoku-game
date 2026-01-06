@@ -54,77 +54,77 @@ const leaderboardGrouped = computed(() => [
 
 <style scoped>
 .leaderboard {
-  background: var(--color-background-soft);
-  border-radius: 8px;
-  margin-left: 2rem;
+  background: var(--color-leaderboard-bg);
+  border-radius: var(--border-radius-lg);
+  margin-left: var(--spacing-xl);
 }
 
 .leaderboard h2 {
-  margin: 0 0 1.5rem 0;
-  font-size: 1.5rem;
-  color: var(--color-text);
+  margin: 0 0 var(--spacing-lg) 0;
+  font-size: var(--font-size-xl);
+  color: var(--color-text-primary);
   text-align: center;
 }
 
 .leaderboard-container {
   display: grid;
-  gap: 1rem;
-  padding-left: 2rem;
+  gap: var(--spacing-md);
+  padding: 0 var(--spacing-xl);
 }
 
 .difficulty-section h3 {
-  margin: 0 0 0.5rem 0;
-  font-size: 1.1rem;
-  color: var(--color-text);
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
   text-transform: capitalize;
-  border-bottom: 2px solid var(--color-border);
-  padding-bottom: 0.5rem;
+  border-bottom: var(--border-width-medium) solid var(--color-leaderboard-border);
+  padding-bottom: var(--spacing-sm);
 }
 
 .entries {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--spacing-sm);
 }
 
 .no-entries {
-  color: var(--color-text-secondary);
-  font-size: 0.9rem;
-  padding: 1rem;
+  color: var(--color-leaderboard-no-entries);
+  font-size: var(--font-size-sm);
+  padding: var(--spacing-md);
   text-align: center;
-  background: var(--color-background);
-  border-radius: 4px;
+  background: var(--color-leaderboard-entry-bg);
+  border-radius: var(--border-radius-sm);
 }
 
 .entry {
   display: flex;
   align-items: center;
-  background: var(--color-background);
-  border-radius: 4px;
+  background: var(--color-leaderboard-entry-bg);
+  border-radius: var(--border-radius-sm);
   transition: all 0.2s ease;
 }
 
 .entry:hover {
-  background: var(--color-background-mute);
-  border-left-color: var(--color-text);
+  background: var(--color-leaderboard-entry-hover);
+  border-left-color: var(--color-text-primary);
 }
 
 .rank {
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
   color: var(--color-text-secondary);
-  min-width: 2rem;
+  min-width: var(--spacing-xl);
 }
 
 .name {
   flex: 1;
-  margin: 0 1rem;
-  color: var(--color-text);
-  font-weight: 500;
+  margin: 0 var(--spacing-md);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
 }
 
 .score {
   color: var(--color-text-secondary);
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
   min-width: 3rem;
   text-align: right;
 }

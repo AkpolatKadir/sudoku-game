@@ -32,19 +32,19 @@ const formattedTime = computed(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
 }
 
 .timer-label {
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 4px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--spacing-xs);
 }
 
 .timer-value {
-  font-size: 16px;
-  font-weight: 700;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
   font-family: monospace;
 }

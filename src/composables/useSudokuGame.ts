@@ -14,7 +14,7 @@ import { findAllConflicts, calculateFinalScore, isGameComplete } from '@/domain/
 
 function useSudokuGame(options?: { difficulty?: Difficulty }) {
   const userId = crypto.randomUUID();
-  const username = 'Player';
+  const username = 'Player'; // TODO: Make it dynamic
   const difficulty = ref<Difficulty>(options?.difficulty || DEFAULT_DIFFICULTY);
 
   const puzzle = ref(generatePuzzle(difficulty.value));

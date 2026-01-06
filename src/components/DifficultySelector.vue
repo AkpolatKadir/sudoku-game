@@ -38,50 +38,50 @@ function handleChange(event: Event) {
 <style scoped>
 .difficulty-selector {
   display: flex;
-  gap: 8px;
+  gap: var(--spacing-sm);
   align-items: center;
-  padding: 12px;
-  border: 1px solid var(--color-text-secondary);
-  border-radius: 6px;
-  background: var(--color-bg-secondary);
+  padding: var(--spacing-md);
+  border: var(--border-width-thin) solid var(--color-selector-border);
+  border-radius: var(--border-radius-sm);
+  background: var(--color-selector-bg);
 }
 
 label {
-  font-weight: 600;
+  font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
 }
 
 select {
-  padding: 6px 8px;
-  border: 1px solid var(--color-text-secondary);
-  border-radius: 4px;
-  background: var(--color-background);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: var(--border-width-thin) solid var(--color-selector-input-border);
+  border-radius: var(--border-radius-sm);
+  background: var(--color-selector-input-bg);
   color: var(--color-text-primary);
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--font-size-sm);
 }
 
 select:hover {
-  border-color: var(--color-text-primary);
+  border-color: var(--color-selector-input-border-hover);
 }
 
 button {
-  padding: 6px 16px;
-  background: #10b981;
-  color: white;
+  padding: var(--spacing-xs) var(--spacing-md);
+  background: var(--color-btn-success-bg);
+  color: var(--color-btn-text);
   border: none;
-  border-radius: 4px;
+  border-radius: var(--border-radius-sm);
   cursor: pointer;
-  font-weight: 600;
-  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-sm);
   transition: background-color 0.2s;
 }
 
 button:hover {
-  background: #059669;
+  background: var(--color-btn-success-hover);
 }
 
 button:active {
-  background: #047857;
+  background: var(--color-btn-success-active);
 }
 </style>

@@ -1,4 +1,4 @@
-import { ref } from 'vue';
+import { onUnmounted, ref } from 'vue';
 
 function useTimer() {
   const elapsedSeconds = ref(0);
@@ -23,6 +23,10 @@ function useTimer() {
     stop();
     elapsedSeconds.value = 0;
   }
+
+  onUnmounted(() => {
+    stop();
+  });
 
   return {
     elapsedSeconds,

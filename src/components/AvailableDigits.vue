@@ -43,20 +43,20 @@ function isDigitAvailable(digit: number): boolean {
 <style scoped>
 .available-digits {
   display: flex;
-  gap: 8px;
-  margin-top: 16px;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
 }
 
 .digit-button {
-  width: 40px;
-  height: 40px;
+  width: var(--digit-button-size);
+  height: var(--digit-button-size);
   padding: 0;
-  border: 1px solid var(--color-text-secondary);
-  border-radius: 4px;
+  border: var(--border-width-thin) solid var(--color-text-secondary);
+  border-radius: var(--border-radius-sm);
   background: var(--color-bg-secondary);
   color: var(--color-text-primary);
-  font-size: 18px;
-  font-weight: 600;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -78,13 +78,13 @@ function isDigitAvailable(digit: number): boolean {
 
 @media (max-width: 420px) {
   .digit-button {
-    width: 36px;
-    height: 36px;
-    font-size: 16px;
+    width: var(--digit-button-size-mobile);
+    height: var(--digit-button-size-mobile);
+    font-size: var(--font-size-base);
   }
 
   .available-digits {
-    gap: 6px;
+    gap: var(--spacing-xs);
   }
 }
 </style>

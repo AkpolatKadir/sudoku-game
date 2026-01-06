@@ -59,27 +59,27 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
 
 <style scoped>
 .sudoku-app {
-  padding: 16px;
+  padding: var(--spacing-lg);
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: var(--spacing-xl);
   flex-wrap: wrap;
-  gap: 16px;
+  gap: var(--spacing-lg);
 }
 
 .header h1 {
   margin: 0;
-  font-size: 32px;
+  font-size: var(--font-size-3xl);
   color: var(--color-text-primary);
 }
 
 .game-container {
   display: flex;
-  gap: 16px;
+  gap: var(--spacing-lg);
   align-items: flex-start;
 }
 
@@ -92,13 +92,13 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
 .game-info {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--spacing-md);
 }
 
 .completion-status {
-  padding: 8px 12px;
-  border-radius: 4px;
-  font-weight: 600;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  font-weight: var(--font-weight-medium);
   text-align: center;
 }
 
@@ -107,34 +107,34 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
 }
 
 .status.complete {
-  background-color: #d4edda;
-  color: #155724;
-  border: 1px solid #c3e6cb;
+  background-color: var(--color-status-complete-bg);
+  color: var(--color-status-complete-text);
+  border: var(--border-width-thin) solid var(--color-status-complete-border);
 }
 
 .status.incomplete {
-  background-color: #fff3cd;
-  color: #856404;
-  border: 1px solid #ffeaa7;
+  background-color: var(--color-status-incomplete-bg);
+  color: var(--color-status-incomplete-text);
+  border: var(--border-width-thin) solid var(--color-status-incomplete-border);
 }
 
 .final-score {
-  padding: 12px;
-  border: 2px solid var(--color-text-secondary);
+  padding: var(--spacing-md);
+  border: var(--border-width-medium) solid var(--color-text-secondary);
   background: var(--color-bg-secondary);
-  border-radius: 6px;
+  border-radius: var(--border-radius-md);
   text-align: center;
 }
 
 .final-score h4 {
-  margin: 0 0 8px 0;
-  font-size: 14px;
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: var(--font-size-sm);
   color: var(--color-text-primary);
 }
 
 .final-score-value {
-  font-size: 28px;
-  font-weight: 700;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
   color: #10b981;
 }
 </style>

@@ -40,27 +40,27 @@ const emit = defineEmits<{
 <style scoped>
 .sudoku-grid {
   display: inline-block;
-  border: 2px solid var(--color-text-secondary);
-  padding: 6px;
-  background: var(--color-bg-secondary);
+  border: var(--border-width-medium) solid var(--color-grid-border);
+  padding: var(--spacing-sm);
+  background: var(--color-grid-bg);
 }
 
 .sudoku-row {
   display: grid;
-  grid-template-columns: repeat(9, 40px);
+  grid-template-columns: repeat(9, var(--cell-size));
 }
 
 .sudoku-row:nth-child(3n) :deep(.sudoku-cell) {
-  border-bottom: 2px solid var(--color-text-secondary);
+  border-bottom: var(--border-width-medium) solid var(--color-grid-block-separator);
 }
 
 .sudoku-row :deep(.sudoku-cell:nth-child(3n)) {
-  border-right: 2px solid var(--color-text-secondary);
+  border-right: var(--border-width-medium) solid var(--color-grid-block-separator);
 }
 
 @media (max-width: 420px) {
   .sudoku-row {
-    grid-template-columns: repeat(9, 32px);
+    grid-template-columns: repeat(9, var(--cell-size-mobile));
   }
 }
 </style>

@@ -13,8 +13,9 @@
     :data-testid="`cell-${row}-${col}`"
     role="gridcell"
     :aria-readonly="locked"
-    tabindex="0"
+    :tabindex="locked ? -1 : 0"
     @click="emitSelect"
+    @focus="emitSelect"
     @keydown.enter.prevent="emitSelect"
     @keydown.space.prevent="emitSelect"
   >
@@ -49,34 +50,33 @@ function emitSelect() {
 
 <style scoped>
 .sudoku-cell {
-  --size: 2.5rem;
+  --size: var(--cell-size);
 
-  box-sizing: border-box;
   width: var(--size);
   height: var(--size);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
-  border: 1px solid var(--color-text-secondary);
-  background: var(--color-bg-primary);
+  font-size: var(--font-size-base);
+  border: var(--border-width-thin) solid var(--color-cell);
+  background: var(--color-cell-bg);
   user-select: none;
 }
 
 .sudoku-cell.locked {
-  font-weight: bold;
-  color: var(--color-text-primary);
-  background: var(--color-cell-locked);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-cell-locked);
+  background: var(--color-cell-locked-bg);
 }
 
 .sudoku-cell.selected {
-  border: 2px solid var(--color-primary, #2b8aef);
-  background: rgba(43, 138, 239, 0.08);
+  border: var(--border-width-medium) solid var(--color-cell-selected-border);
+  background: var(--color-cell-selected-bg);
 }
 
 .sudoku-cell.error {
-  background: rgba(248, 113, 113, 0.12);
-  border-color: rgba(248, 113, 113, 0.45);
+  background: var(--color-cell-error-bg);
+  border-color: var(--color-cell-error-border);
 }
 
 .sudoku-cell.correct-flash {
@@ -85,23 +85,24 @@ function emitSelect() {
 
 @keyframes flash-green {
   0% {
-    background: rgba(16, 185, 129, 0.5);
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+    background: var(--color-cell-flash-bg-start);
+    box-shadow: 0 0 8px var(--color-cell-flash-shadow-start);
   }
   50% {
-    background: rgba(16, 185, 129, 0.3);
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+    background: var(--color-cell-flash-bg-mid);
+    box-shadow: 0 0 12px var(--color-cell-flash-shadow-mid);
   }
   100% {
-    background: var(--color-bg-primary);
+    background: var(--color-cell-bg);
     box-shadow: none;
   }
 }
 
+/* Breakpoint: var(--breakpoint-mobile) */
 @media (max-width: 420px) {
   .sudoku-cell {
-    --size: 2rem;
-    font-size: 0.9rem;
+    --size: var(--cell-size-mobile);
+    font-size: var(--font-size-sm);
   }
 }
 </style>

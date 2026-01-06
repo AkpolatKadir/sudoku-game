@@ -1,34 +1,34 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`GameLeaderboard.vue > should match snapshot with populated data 1`] = `
-"<div data-v-ecd79b03="" class="leaderboard" data-testid="leaderboard">
-  <h2 data-v-ecd79b03="" data-testid="leaderboard-heading">Leaderboard</h2>
-  <div data-v-ecd79b03="" class="leaderboard-container">
-    <div data-v-ecd79b03="" class="difficulty-section" data-testid="difficulty-section-beginner">
-      <h3 data-v-ecd79b03="" data-testid="difficulty-heading-beginner">Beginner</h3>
-      <div data-v-ecd79b03="" class="entries">
+"<div data-v-70e6d61c="" class="leaderboard" data-testid="leaderboard">
+  <h2 data-v-70e6d61c="" data-testid="leaderboard-heading">Leaderboard</h2>
+  <div data-v-70e6d61c="" class="leaderboard-container">
+    <div data-v-70e6d61c="" class="difficulty-section" data-testid="difficulty-section-beginner">
+      <h3 data-v-70e6d61c="" data-testid="difficulty-heading-beginner">Beginner</h3>
+      <div data-v-70e6d61c="" class="entries">
         <!--v-if-->
-        <div data-v-ecd79b03="" class="entry" data-testid="entry-beginner-0"><span data-v-ecd79b03="" class="rank" data-testid="rank-beginner-0">1.</span><span data-v-ecd79b03="" class="name" data-testid="name-beginner-0">Alice</span><span data-v-ecd79b03="" class="score" data-testid="score-beginner-0">150</span></div>
-        <div data-v-ecd79b03="" class="entry" data-testid="entry-beginner-1"><span data-v-ecd79b03="" class="rank" data-testid="rank-beginner-1">2.</span><span data-v-ecd79b03="" class="name" data-testid="name-beginner-1">Bob</span><span data-v-ecd79b03="" class="score" data-testid="score-beginner-1">100</span></div>
+        <div data-v-70e6d61c="" class="entry" data-testid="entry-beginner-0"><span data-v-70e6d61c="" class="rank" data-testid="rank-beginner-0">1.</span><span data-v-70e6d61c="" class="name" data-testid="name-beginner-0">Alice</span><span data-v-70e6d61c="" class="score" data-testid="score-beginner-0">150</span></div>
+        <div data-v-70e6d61c="" class="entry" data-testid="entry-beginner-1"><span data-v-70e6d61c="" class="rank" data-testid="rank-beginner-1">2.</span><span data-v-70e6d61c="" class="name" data-testid="name-beginner-1">Bob</span><span data-v-70e6d61c="" class="score" data-testid="score-beginner-1">100</span></div>
       </div>
     </div>
-    <div data-v-ecd79b03="" class="difficulty-section" data-testid="difficulty-section-intermediate">
-      <h3 data-v-ecd79b03="" data-testid="difficulty-heading-intermediate">Intermediate</h3>
-      <div data-v-ecd79b03="" class="entries">
+    <div data-v-70e6d61c="" class="difficulty-section" data-testid="difficulty-section-intermediate">
+      <h3 data-v-70e6d61c="" data-testid="difficulty-heading-intermediate">Intermediate</h3>
+      <div data-v-70e6d61c="" class="entries">
         <!--v-if-->
-        <div data-v-ecd79b03="" class="entry" data-testid="entry-intermediate-0"><span data-v-ecd79b03="" class="rank" data-testid="rank-intermediate-0">1.</span><span data-v-ecd79b03="" class="name" data-testid="name-intermediate-0">Charlie</span><span data-v-ecd79b03="" class="score" data-testid="score-intermediate-0">250</span></div>
+        <div data-v-70e6d61c="" class="entry" data-testid="entry-intermediate-0"><span data-v-70e6d61c="" class="rank" data-testid="rank-intermediate-0">1.</span><span data-v-70e6d61c="" class="name" data-testid="name-intermediate-0">Charlie</span><span data-v-70e6d61c="" class="score" data-testid="score-intermediate-0">250</span></div>
       </div>
     </div>
-    <div data-v-ecd79b03="" class="difficulty-section" data-testid="difficulty-section-hard">
-      <h3 data-v-ecd79b03="" data-testid="difficulty-heading-hard">Hard</h3>
-      <div data-v-ecd79b03="" class="entries">
-        <div data-v-ecd79b03="" class="no-entries" data-testid="no-entries-hard"> No entries yet </div>
+    <div data-v-70e6d61c="" class="difficulty-section" data-testid="difficulty-section-hard">
+      <h3 data-v-70e6d61c="" data-testid="difficulty-heading-hard">Hard</h3>
+      <div data-v-70e6d61c="" class="entries">
+        <div data-v-70e6d61c="" class="no-entries" data-testid="no-entries-hard"> No entries yet </div>
       </div>
     </div>
-    <div data-v-ecd79b03="" class="difficulty-section" data-testid="difficulty-section-expert">
-      <h3 data-v-ecd79b03="" data-testid="difficulty-heading-expert">Expert</h3>
-      <div data-v-ecd79b03="" class="entries">
-        <div data-v-ecd79b03="" class="no-entries" data-testid="no-entries-expert"> No entries yet </div>
+    <div data-v-70e6d61c="" class="difficulty-section" data-testid="difficulty-section-expert">
+      <h3 data-v-70e6d61c="" data-testid="difficulty-heading-expert">Expert</h3>
+      <div data-v-70e6d61c="" class="entries">
+        <div data-v-70e6d61c="" class="no-entries" data-testid="no-entries-expert"> No entries yet </div>
       </div>
     </div>
   </div>

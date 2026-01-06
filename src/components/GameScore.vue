@@ -37,21 +37,21 @@ watch(scoreRef, (newVal, oldVal) => {
 
 <style scoped>
 .score-box {
-  min-width: 120px;
-  border: 2px solid var(--color-text-secondary);
+  min-width: var(--score-box-min-width);
+  border: var(--border-width-medium) solid var(--color-text-secondary);
   background: var(--color-bg-secondary);
-  padding: 12px;
-  border-radius: 6px;
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
   text-align: center;
 }
 .score-box h3 {
-  margin: 0 0 8px 0;
-  font-size: 14px;
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: var(--font-size-sm);
   color: var(--color-text-primary);
 }
 .score-value {
-  font-size: 24px;
-  font-weight: 700;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
   transition:
     transform 160ms ease,
     background-color 320ms ease;
