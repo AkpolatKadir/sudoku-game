@@ -21,6 +21,10 @@ const SCORE_REWARD = 5;
 const SCORE_PENALTY = 1;
 /** Base time bonus value for final the score calculation */
 const TIME_BONUS_BASE = 500;
+/** Initial penalty for the first hint */
+const HINT_PENALTY_BASE = 3;
+/** Progressive increment for each subsequent hint */
+const HINT_PENALTY_INCREMENT = 1;
 
 export {
   DEFAULT_DIFFICULTY,
@@ -33,4 +37,6 @@ export {
   SCORE_REWARD,
   SCORE_PENALTY,
   TIME_BONUS_BASE,
+  HINT_PENALTY_BASE,
+  HINT_PENALTY_INCREMENT,
 };

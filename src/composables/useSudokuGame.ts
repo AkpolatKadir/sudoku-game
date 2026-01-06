@@ -10,7 +10,12 @@ import {
   SCORE_PENALTY,
 } from '@/domain/sudoku/constants';
 import { isBetween } from '@/utils';
-import { findAllConflicts, calculateFinalScore, isGameComplete } from '@/domain/sudoku/utils';
+import {
+  findAllConflicts,
+  calculateFinalScore,
+  calculateHintPenalty,
+  isGameComplete,
+} from '@/domain/sudoku/utils';
 
 function useSudokuGame(options?: { difficulty?: Difficulty }) {
   const userId = crypto.randomUUID();
@@ -22,6 +27,7 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
   const grid = ref(puzzle.value.grid);
   const selected = ref<CellCoordinates | null>(null);
   const score = ref(0);
+  const hintsUsed = ref(0);
   /**
    * Cell that is currently flashing to indicate a correct entry
    */
@@ -102,6 +108,7 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     timer.reset();
     timer.start();
     score.value = 0;
+    hintsUsed.value = 0;
     selected.value = null;
     const newPuzzle = generatePuzzle(difficulty.value);
     puzzle.value = newPuzzle;
@@ -109,10 +116,40 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     grid.value = newPuzzle.grid;
   }
 
+  function getHint() {
+    for (let row = 0; row < BOARD_SIZE; row++) {
+      for (let col = 0; col < BOARD_SIZE; col++) {
+        const cell = grid.value[row][col];
+        const correctValue = solution.value?.[row]?.[col];
+
+        // Skip locked cells or cells that are already correct
+        if (cell.locked || (cell.value === correctValue && cell.value !== null)) {
+          continue;
+        }
+
+        grid.value[row][col] = {
+          ...cell,
+          value: correctValue,
+          error: false,
+        };
+
+        const penalty = calculateHintPenalty(hintsUsed.value);
+        score.value -= penalty;
+        hintsUsed.value++;
+
+        // Flash the cell to show it was filled by hint
+        flashingCell.value = { row, col };
+
+        return;
+      }
+    }
+  }
+
   return {
     grid,
     selected,
     score,
+    hintsUsed,
     finalScore,
     solution,
     difficulty,
@@ -123,6 +160,7 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     selectCell,
     setValue,
     newGame,
+    getHint,
     stopTimer: timer.stop,
   };
 }

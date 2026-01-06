@@ -19,6 +19,12 @@
       <div class="game-info">
         <GameScore :score="game.score" />
         <GameTimer :elapsed-seconds="game.elapsedSeconds" />
+        <button class="hint-button" @click="game.getHint" :disabled="game.isComplete.value">
+          💡 Get Hint
+          <span v-if="game.hintsUsed.value > 0" class="hint-count">
+            ({{ game.hintsUsed.value }})
+          </span>
+        </button>
         <div v-if="game.isComplete.value" class="final-score">
           <h4>Final Score</h4>
           <div class="final-score-value">{{ game.finalScore.value }}</div>
@@ -136,5 +142,38 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown));
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-bold);
   color: #10b981;
+}
+
+.hint-button {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: white;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hint-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.hint-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.hint-button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.hint-count {
+  font-size: var(--font-size-sm);
+  opacity: 0.9;
 }
 </style>

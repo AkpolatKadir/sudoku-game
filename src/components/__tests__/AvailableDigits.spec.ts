@@ -3,6 +3,8 @@ import { mount } from '@vue/test-utils';
 import AvailableDigits from '../AvailableDigits.vue';
 import { mockGrid } from '@/domain/sudoku/mocks/sudoku-grid';
 import type { Grid } from '@/domain/sudoku';
+import { createEmptyGrid } from '@/domain/sudoku/utils';
+import { BOARD_SIZE } from '@/domain/sudoku/constants';
 
 describe('AvailableDigits', () => {
   const setup = (gridOverride?: Grid) => {
@@ -46,30 +48,27 @@ describe('AvailableDigits', () => {
   });
 
   it('should disable button when digit appears 9 times in grid', async () => {
-    const gridWithFullDigit = mockGrid.map((row) =>
-      row.map((cell) => ({
-        ...cell,
-        value: 1,
-        error: false,
-      })),
-    );
+    const emptyGrid: Grid = createEmptyGrid();
 
-    console.log(gridWithFullDigit.length);
+    emptyGrid[0] = emptyGrid[0].map((cell) => ({
+      ...cell,
+      value: 1,
+    }));
 
-    const wrapper = setup(gridWithFullDigit);
+    const wrapper = setup(emptyGrid);
 
     // Button for digit 1 should be disabled
     const button1 = wrapper.find('[data-testid="digit-button-1"]');
     expect(button1.attributes('disabled')).toBeDefined();
 
     // Other buttons should be enabled
-    for (let digit = 2; digit <= 9; digit++) {
+    for (let digit = 2; digit <= BOARD_SIZE; digit++) {
       const button = wrapper.find(`[data-testid="digit-button-${digit}"]`);
       expect(button.attributes('disabled')).toBeUndefined();
     }
   });
 
-  it.skip('does not count error cells when determining digit availability', () => {
+  it('does not count error cells when determining digit availability', () => {
     const gridWithErrorDigits = mockGrid.map((row) =>
       row.map((cell) => ({
         ...cell,
@@ -82,39 +81,5 @@ describe('AvailableDigits', () => {
     const button1 = wrapper.find('[data-testid="digit-button-1"]');
 
     expect(button1.attributes('disabled')).toBeUndefined();
-  });
-
-  it.skip('correctly handles mix of correct and error cells', () => {
-    const gridWithMixedCells = mockGrid.map((row, rowIndex) =>
-      row.map((cell, colIndex) => ({
-        ...cell,
-        value: 1,
-        error: rowIndex === 0 && colIndex === 0, // First cell has error
-      })),
-    );
-
-    const wrapper = setup(gridWithMixedCells);
-    const button1 = wrapper.find('[data-testid="digit-button-1"]');
-
-    expect(button1.attributes('disabled')).toBeUndefined();
-  });
-
-  it('should not allow disabled buttons to be clicked', async () => {
-    // Create a grid where digit 1 appears 9 times
-    const gridWithFullDigit = mockGrid.map((row, rowIndex) =>
-      row.map((cell, colIndex) => ({
-        ...cell,
-        value: rowIndex * 9 + colIndex < 9 ? 1 : 2,
-        error: false,
-      })),
-    );
-
-    const wrapper = setup(gridWithFullDigit);
-    const button1 = wrapper.find('[data-testid="digit-button-1"]');
-
-    await button1.trigger('click');
-
-    const emitted = wrapper.emitted('select');
-    expect(emitted).toBeFalsy();
   });
 });

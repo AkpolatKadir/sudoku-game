@@ -207,7 +207,9 @@ exports[`App component rendering > should match snapshot 1`] = `
         <h3 data-v-54b9a9b1="">Score</h3>
         <div data-v-54b9a9b1="" class="score-value">0</div>
       </aside>
-      <div data-v-24338a00="" data-v-7a7a37b1="" class="timer"><span data-v-24338a00="" class="timer-label">Time</span><span data-v-24338a00="" class="timer-value">00:00:00</span></div>
+      <div data-v-24338a00="" data-v-7a7a37b1="" class="timer"><span data-v-24338a00="" class="timer-label">Time</span><span data-v-24338a00="" class="timer-value">00:00:00</span></div><button data-v-7a7a37b1="" class="hint-button"> 💡 Get Hint
+        <!--v-if-->
+      </button>
       <!--v-if-->
     </div>
     <div data-v-70e6d61c="" data-v-7a7a37b1="" class="leaderboard" data-testid="leaderboard">

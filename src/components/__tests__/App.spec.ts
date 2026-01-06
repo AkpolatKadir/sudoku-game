@@ -13,9 +13,11 @@ let mockFinalScore = computed(() => mockScore.value);
 let mockGrid = ref(initialMockGrid);
 let mockSelected = ref({ row: 0, col: 0 });
 let mockElapsedSeconds = ref(0);
+let mockHintsUsed = ref(0);
 let mockSetValue = vi.fn();
 let mockSelectCell = vi.fn();
 let mockNewGame = vi.fn();
+let mockGetHint = vi.fn();
 
 vi.mock('@/composables/useSudokuGame', () => {
   return {
@@ -32,10 +34,12 @@ vi.mock('@/composables/useSudokuGame', () => {
         conflicts: computed(() => mockConflicts.value),
         finalScore: mockFinalScore,
         elapsedSeconds: mockElapsedSeconds,
+        hintsUsed: mockHintsUsed,
         setValue: mockSetValue,
         selectCell: mockSelectCell,
         isComplete: mockIsComplete,
         newGame: mockNewGame,
+        getHint: mockGetHint,
       };
     },
   };
@@ -58,7 +62,9 @@ describe('App keyboard input', () => {
     mockScore.value = 0;
     mockGrid.value = JSON.parse(JSON.stringify(initialMockGrid));
     mockSelected.value = { row: 0, col: 0 };
+    mockHintsUsed.value = 0;
     mockSetValue.mockClear();
+    mockGetHint.mockClear();
     setupMockHandlers();
   });
 
@@ -225,9 +231,11 @@ describe('App event handling', () => {
     mockScore.value = 0;
     mockGrid.value = JSON.parse(JSON.stringify(initialMockGrid));
     mockSelected.value = { row: 0, col: 0 };
+    mockHintsUsed.value = 0;
     mockSetValue.mockClear();
     mockSelectCell.mockClear();
     mockNewGame.mockClear();
+    mockGetHint.mockClear();
     setupMockHandlers();
     mockNewGame.mockImplementation(() => {
       mockScore.value = 0;
@@ -333,5 +341,88 @@ describe('App lifecycle', () => {
     await wrapper.vm.$nextTick();
 
     expect(wrapper.text()).toContain('00:02:05');
+  });
+});
+
+describe('App hint system', () => {
+  beforeEach(() => {
+    mockConflicts.value = [];
+    mockIsComplete.value = false;
+    mockScore.value = 0;
+    mockGrid.value = JSON.parse(JSON.stringify(initialMockGrid));
+    mockSelected.value = { row: 0, col: 0 };
+    mockHintsUsed.value = 0;
+    mockGetHint.mockClear();
+    mockGetHint.mockImplementation(() => {
+      mockHintsUsed.value++;
+    });
+  });
+
+  it('should render the hint button', () => {
+    const wrapper = mount(App);
+    const hintButton = wrapper.find('.hint-button');
+
+    expect(hintButton.text()).toContain('Get Hint');
+  });
+
+  it('should call getHint when hint button is clicked', async () => {
+    const wrapper = mount(App);
+    const hintButton = wrapper.find('.hint-button');
+
+    await hintButton.trigger('click');
+
+    expect(mockGetHint).toHaveBeenCalledTimes(1);
+  });
+
+  it('should not display hint count when no hints have been used', () => {
+    mockHintsUsed.value = 0;
+    const wrapper = mount(App);
+
+    const hintButton = wrapper.find('.hint-button');
+    expect(hintButton.text()).toContain('Get Hint');
+    expect(hintButton.text()).not.toContain('(');
+  });
+
+  it('should display hint count when hints have been used', async () => {
+    mockHintsUsed.value = 3;
+    const wrapper = mount(App);
+    await wrapper.vm.$nextTick();
+
+    const hintButton = wrapper.find('.hint-button');
+    expect(hintButton.text()).toContain('(3)');
+  });
+
+  it('should update hint count after clicking hint button', async () => {
+    const wrapper = mount(App);
+    const hintButton = wrapper.find('.hint-button');
+
+    expect(hintButton.text()).not.toContain('(');
+
+    await hintButton.trigger('click');
+    await wrapper.vm.$nextTick();
+
+    expect(hintButton.text()).toContain('(1)');
+
+    await hintButton.trigger('click');
+    await wrapper.vm.$nextTick();
+
+    expect(hintButton.text()).toContain('(2)');
+  });
+
+  it('should disable hint button when game is complete', async () => {
+    mockIsComplete.value = true;
+    const wrapper = mount(App);
+    await wrapper.vm.$nextTick();
+
+    const hintButton = wrapper.find('.hint-button');
+    expect(hintButton.element.hasAttribute('disabled')).toBe(true);
+  });
+
+  it('should enable hint button when game is not complete', () => {
+    mockIsComplete.value = false;
+    const wrapper = mount(App);
+
+    const hintButton = wrapper.find('.hint-button');
+    expect(hintButton.element.hasAttribute('disabled')).toBe(false);
   });
 });

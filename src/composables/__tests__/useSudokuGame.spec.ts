@@ -1,5 +1,10 @@
 import { useSudokuGame } from '../useSudokuGame';
-import { SCORE_PENALTY, SCORE_REWARD } from '@/domain/sudoku/constants';
+import {
+  HINT_PENALTY_BASE,
+  HINT_PENALTY_INCREMENT,
+  SCORE_PENALTY,
+  SCORE_REWARD,
+} from '@/domain/sudoku/constants';
 import { mockGrid, mockSolution } from '@/domain/sudoku/mocks/sudoku-grid';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
@@ -107,5 +112,105 @@ describe('useSudokuGame - timer', () => {
 
     vi.advanceTimersByTime(1000);
     expect(s.elapsedSeconds.value).toBe(1);
+  });
+});
+
+describe('useSudokuGame - hint system', () => {
+  it('should fill first empty cell with correct value and apply -3 penalty for first hint', () => {
+    const s = useSudokuGame();
+    s.grid.value = JSON.parse(JSON.stringify(mockGrid));
+    s.solution.value = JSON.parse(JSON.stringify(mockSolution));
+
+    const initialScore = s.score.value;
+
+    s.getHint();
+
+    expect(s.hintsUsed.value).toBe(1);
+    expect(s.score.value).toBe(initialScore - 3);
+
+    // Find the first non-locked cell and verify it's filled correctly
+    let foundFilledCell = false;
+    for (let row = 0; row < 9 && !foundFilledCell; row++) {
+      for (let col = 0; col < 9 && !foundFilledCell; col++) {
+        if (!mockGrid[row][col].locked && mockGrid[row][col].value === null) {
+          expect(s.grid.value[row][col].value).toBe(mockSolution[row][col]);
+          expect(s.grid.value[row][col].error).toBe(false);
+          foundFilledCell = true;
+        }
+      }
+    }
+  });
+
+  it('should apply progressive penalties: -3, -4, -5, etc.', () => {
+    const s = useSudokuGame();
+    s.grid.value = JSON.parse(JSON.stringify(mockGrid));
+    s.solution.value = JSON.parse(JSON.stringify(mockSolution));
+
+    const initialScore = s.score.value;
+
+    // First hint: -3
+    s.getHint();
+    expect(s.hintsUsed.value).toBe(1);
+    expect(s.score.value).toBe(initialScore - HINT_PENALTY_BASE);
+
+    // Second hint: -4
+    s.getHint();
+    expect(s.hintsUsed.value).toBe(2);
+    expect(s.score.value).toBe(
+      initialScore - HINT_PENALTY_BASE - (HINT_PENALTY_BASE + HINT_PENALTY_INCREMENT),
+    );
+
+    // Third hint: -5
+    s.getHint();
+    expect(s.hintsUsed.value).toBe(3);
+    expect(s.score.value).toBe(
+      initialScore -
+        HINT_PENALTY_BASE -
+        (HINT_PENALTY_BASE + HINT_PENALTY_INCREMENT) -
+        (HINT_PENALTY_BASE + 2 * HINT_PENALTY_INCREMENT),
+    );
+  });
+
+  it('should reset hints counter on new game', () => {
+    const s = useSudokuGame();
+    s.grid.value = JSON.parse(JSON.stringify(mockGrid));
+    s.solution.value = JSON.parse(JSON.stringify(mockSolution));
+
+    s.getHint();
+    s.getHint();
+    expect(s.hintsUsed.value).toBe(2);
+
+    s.newGame();
+    expect(s.hintsUsed.value).toBe(0);
+    expect(s.score.value).toBe(0);
+  });
+
+  it('should skip locked cells when providing hints', () => {
+    const s = useSudokuGame();
+    s.grid.value = JSON.parse(JSON.stringify(mockGrid));
+    s.solution.value = JSON.parse(JSON.stringify(mockSolution));
+
+    s.getHint();
+
+    // Verify that the hint didn't fill a locked cell
+    for (let row = 0; row < 9; row++) {
+      for (let col = 0; col < 9; col++) {
+        if (mockGrid[row][col].locked) {
+          expect(s.grid.value[row][col].value).toBe(mockGrid[row][col].value);
+        }
+      }
+    }
+  });
+
+  it('should flash the cell that was filled by hint', () => {
+    const s = useSudokuGame();
+    s.grid.value = JSON.parse(JSON.stringify(mockGrid));
+    s.solution.value = JSON.parse(JSON.stringify(mockSolution));
+
+    s.getHint();
+
+    expect(s.flashingCell.value).not.toBeNull();
+    expect(s.flashingCell.value).toHaveProperty('row');
+    expect(s.flashingCell.value).toHaveProperty('col');
   });
 });
