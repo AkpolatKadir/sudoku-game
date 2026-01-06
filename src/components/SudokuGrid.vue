@@ -6,7 +6,7 @@
         :key="cIndex"
         :value="cell.value"
         :locked="cell.locked"
-        :error="cell.error"
+        :error="cell.error || props.conflicts?.some((c) => c.row === rIndex && c.col === cIndex)"
         :row="rIndex"
         :col="cIndex"
         :selected="props.selected && props.selected.row === rIndex && props.selected.col === cIndex"
@@ -29,6 +29,7 @@ export type SudokuGridProps = {
   grid: Grid;
   selected?: CellCoordinates | null;
   flashingCell?: CellCoordinates | null;
+  conflicts?: CellCoordinates[];
 };
 const props = defineProps<SudokuGridProps>();
 const emit = defineEmits<{

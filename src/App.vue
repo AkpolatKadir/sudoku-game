@@ -10,6 +10,7 @@
           :grid="game.grid.value"
           :selected="game.selected.value"
           :flashing-cell="game.flashingCell.value"
+          :conflicts="game.conflicts.value"
           @select="game.selectCell"
         />
         <AvailableDigits :grid="game.grid.value" @select="game.setValue" />

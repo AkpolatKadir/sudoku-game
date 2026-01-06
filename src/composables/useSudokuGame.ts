@@ -10,7 +10,7 @@ import {
   SCORE_PENALTY,
 } from '@/domain/sudoku/constants';
 import { isBetween } from '@/utils';
-import { findConflictingCells, calculateFinalScore, isGameComplete } from '@/domain/sudoku/utils';
+import { findAllConflicts, calculateFinalScore, isGameComplete } from '@/domain/sudoku/utils';
 
 function useSudokuGame(options?: { difficulty?: Difficulty }) {
   const userId = crypto.randomUUID();
@@ -35,6 +35,8 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
   const isComplete = computed(() => isGameComplete(grid.value, solution.value));
 
   const finalScore = computed(() => calculateFinalScore(score.value, timer.elapsedSeconds.value));
+
+  const conflicts = computed(() => findAllConflicts(grid.value));
 
   watch(isComplete, (complete) => {
     if (complete) {
@@ -86,15 +88,6 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
 
     grid.value[row][col] = { ...cell, value: newValue, error: !isCorrect };
 
-    // Mark conflicting cells if the value creates duplicates
-    const conflicts = findConflictingCells(grid.value, selected.value, newValue);
-    conflicts.forEach(({ row: conflictRow, col: conflictCol }) => {
-      const conflictCell = grid.value[conflictRow]?.[conflictCol];
-      if (conflictCell) {
-        grid.value[conflictRow][conflictCol] = { ...conflictCell, error: true };
-      }
-    });
-
     if (isCorrect) {
       score.value += SCORE_REWARD;
       // Trigger flash effect - CSS animation will handle timing
@@ -126,6 +119,7 @@ function useSudokuGame(options?: { difficulty?: Difficulty }) {
     elapsedSeconds: timer.elapsedSeconds,
     isComplete,
     flashingCell,
+    conflicts,
     selectCell,
     setValue,
     newGame,

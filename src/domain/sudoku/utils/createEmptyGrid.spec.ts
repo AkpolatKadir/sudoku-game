@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { createEmptyGrid } from '../createEmptyGrid';
-import { BOARD_SIZE } from '../../constants';
+import { createEmptyGrid } from './createEmptyGrid';
+import { BOARD_SIZE } from '../constants';
 
 describe('createEmptyGrid()', () => {
   it('should create a grid with correct dimensions', () => {
